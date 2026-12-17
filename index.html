@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kusma Energia Solar · Toledo, PR</title>
+  <meta name="description" content="Kusma Energia Solar, em Toledo, PR: instalação de energia solar com qualidade e preço justo. Peça seu orçamento sem compromisso pelo WhatsApp.">
+  <meta name="theme-color" content="#08193a">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: o fundo azul-marinho do hero e da abertura já no <head>, e a folha do site em <link> (segura a pintura
+       até chegar), nunca pelo JS. ?tema=lima|laranja|verde|rosa troca a cor da marca para comparar. A abertura só cobre a
+       página com o JS no ar (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var temas = { azul: 1, lima: 1, laranja: 1, verde: 1, rosa: 1 };
+      var t = new URLSearchParams(location.search).get('tema');
+      d.setAttribute('data-tema', temas[t] ? t : 'azul');
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__patchVivo) { d.classList.remove('js'); d.classList.add('assentou'); } }, 4000);
+    })();
+  </script>
+  <style>html{color:#e9f0ff;background:#08193a}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}.carregando{display:none}.js .carregando{z-index:300;background:#08193a;place-items:center;display:grid;position:fixed;inset:0}</style>
+  <script type="module" crossorigin src="./assets/index-l0pMv7GO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DzjaOjLj.css">
+</head>
+<body>
+  <a class="pular" href="#numeros">Pular para o conteúdo</a>
+
+    <!-- ícones de traço (24 × 24), usados com <svg class="icone"><use href="#i-..."/></svg> nas pílulas, no filtro dos
+       consertos e nos selos dos preços; a cor vem do currentColor -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-tela" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M9.6 7.2 12 10l-1.6 2.3 2.9 3.4"/></symbol>
+    <symbol id="i-bateria" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2.6"/><path d="M21.5 10.4v3.2M11.8 9.2l-2.2 3.1h3l-2.1 3"/></symbol>
+    <symbol id="i-conector" viewBox="0 0 24 24"><path d="M8.5 3v3.5M15.5 3v3.5"/><path d="M6 6.5h12v3.8a6 6 0 0 1-12 0z"/><path d="M12 16.3v4.7"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="2.5"/><circle cx="9" cy="15.6" r="2"/><circle cx="15.6" cy="12.3" r="2"/></symbol>
+    <symbol id="i-tampa" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><rect x="8.4" y="5" width="4.6" height="4.6" rx="1.3"/></symbol>
+    <symbol id="i-som" viewBox="0 0 24 24"><path d="M4 9.4h3.2l4.6-4v13.2l-4.6-4H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol>
+    <symbol id="i-microfone" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.6 11a6.4 6.4 0 0 0 12.8 0M12 17.4V21M8.6 21h6.8"/></symbol>
+    <symbol id="i-botoes" viewBox="0 0 24 24"><rect x="5.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M20 6.5v3M20 12v4.5"/></symbol>
+    <symbol id="i-placa" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.6"/><rect x="9.6" y="9.6" width="4.8" height="4.8" rx=".8"/><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/></symbol>
+    <symbol id="i-agua" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 10.6a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M9.4 14.2a2.6 2.6 0 0 0 2.6 2.6"/></symbol>
+    <symbol id="i-digital" viewBox="0 0 24 24"><path d="M6.6 18.6c1-1.8 1.5-4 1.5-6.6a3.9 3.9 0 0 1 7.8 0c0 1.4-.1 2.7-.4 4M12 12c0 3-.7 5.6-2 8"/><path d="M4.5 14.6c.3-.8.5-1.7.5-2.6a7 7 0 0 1 14 0c0 2.6-.4 5-1.2 7M15.2 20c.3-.9.6-1.8.8-2.8"/></symbol>
+    <symbol id="i-sistema" viewBox="0 0 24 24"><path d="M19.4 12a7.4 7.4 0 0 1-12.9 5M4.6 12a7.4 7.4 0 0 1 12.9-5"/><path d="M17.6 3.6v3.6H14M6.4 20.4v-3.6H10"/></symbol>
+    <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7 18.5h10.4a4 4 0 0 0 .6-7.9A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="M12 16v-5.4M9.7 12.6 12 10.3l2.3 2.3"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l7 3v5.6c0 4.4-3 8-7 9.4-4-1.4-7-5-7-9.4V6z"/><path d="M9 12l2.1 2.1L15 10.2"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2 20.5 20.5"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6"/></symbol>
+    <symbol id="i-sobe" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></symbol>
+    <symbol id="i-painel" viewBox="0 0 24 24"><path d="M5.2 5h13.6l2.4 11H2.8z"/><path d="M4 10.4h16M9 5 7.8 16M15 5l1.2 11M12 16v3.5M8.5 19.5h7"/></symbol>
+    <symbol id="i-casa" viewBox="0 0 24 24"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.6V20h12.4V9.6"/><path d="M10 20v-5.4h4V20"/></symbol>
+    <symbol id="i-loja" viewBox="0 0 24 24"><path d="M4.4 11.6V20h15.2v-8.4"/><path d="M3 9.2 4.6 4h14.8L21 9.2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M9.8 20v-4.6h4.4V20"/></symbol>
+    <symbol id="i-fabrica" viewBox="0 0 24 24"><path d="M3 20V9.5l5.5 3.6V9.5l5.5 3.6V4.5h4.5V20z"/><path d="M7 16.5h2M12 16.5h2"/></symbol>
+    <symbol id="i-campo" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 13c0-4 2.6-6.6 7.5-6.8.2 4.8-2.6 7.6-7.5 6.8z"/><path d="M12 16.4c0-3-2-5-5.8-5.2-.2 3.6 2 5.8 5.8 5.2z"/></symbol>
+    <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2.8 5.5 13.4h5.3L10 21.2l8.5-11.4h-5.6z"/></symbol>
+    <symbol id="i-moeda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M14.8 9.4c-.5-1-1.5-1.5-2.8-1.5-1.6 0-2.8.8-2.8 2 0 2.9 5.8 1.3 5.8 4.3 0 1.300-1.300 2.100-3 2.100-1.400 0-2.500-.600-3-1.700M12 6.200v1.700M12 16.300V18"/></symbol>
+    <symbol id="i-chuva" viewBox="0 0 24 24"><path d="M7 15.500h10.400a4 4 0 0 0 .600-7.900A6 6 0 0 0 6.600 6.100 4.700 4.700 0 0 0 7 15.500z"/><path d="M8.600 18.400l-.800 2.300M12.500 18.400l-.800 2.300M16.400 18.400l-.800 2.300"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M19.500 14.200A8 8 0 1 1 9.800 4.500a6.400 6.400 0 0 0 9.700 9.700z"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24"><rect x="6.500" y="2.500" width="11" height="19" rx="2.600"/><path d="M9.600 15.600v-2.400M12 15.600V9.400M14.400 15.600v-4.200"/></symbol>
+    <symbol id="i-silencio" viewBox="0 0 24 24"><path d="M4 9.400h3.200l4.600-4v13.200l-4.600-4H4z"/><path d="M15.600 9.600l4.600 4.800M20.200 9.600l-4.600 4.800"/></symbol>
+    <symbol id="i-valor" viewBox="0 0 24 24"><path d="M3.500 17.500 9.500 11l3.600 3.600 7.400-8"/><path d="M15.400 6.600h5.100v5.100"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><path d="M14.600 6.200a4.200 4.200 0 0 0-5.400 5.400L3.600 17.200a1.600 1.600 0 0 0 0 2.300l.900.900a1.600 1.600 0 0 0 2.300 0l5.600-5.600a4.200 4.200 0 0 0 5.400-5.400l-2.700 2.700-2.600-.600-.600-2.600z"/></symbol>
+    <symbol id="i-inversor" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.600"/><path d="M8.600 8.800c1.200-1.600 2.200-1.600 3.400 0s2.200 1.600 3.400 0M9 16.800h6M9 13.800h6"/></symbol>
+    <symbol id="i-telhado" viewBox="0 0 24 24"><path d="M2.800 12.500 12 5l9.200 7.500"/><path d="M5.600 10.400V20h12.800v-9.600"/><path d="M9 20v-4.500h6V20"/><path d="M9.200 12.400h5.600"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.500-6 6.500-11a6.500 6.500 0 0 0-13 0c0 5 6.500 11 6.500 11z"/><circle cx="12" cy="10" r="2.400"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.800"/><path d="M17 7h.010"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4.6 19.4 5.7 15.6A8 8 0 1 1 8.6 18.5z"/><path d="M8.6 12h.01M12 12h.01M15.4 12h.01"/></symbol>
+  </svg>
+
+
+    <!-- abertura: no azul-marinho, só o nome "kusma" com o sol no canto do último a. Ele aparece, o fio embaixo acompanha
+       o download de verdade (motion/carregando.js) e, com tudo na mão, o nome esmaece; o sol vai para o meio da tela e
+       abre num clarão que vira o claro do hero. Aí o hero monta. -->
+  <div class="carregando" data-carregando aria-hidden="true">
+    <div class="carregando__marca">
+      <p class="carregando__nome" data-abre-nome><span class="carregando__letra">k</span><span class="carregando__letra">u</span><span class="carregando__letra">s</span><span class="carregando__letra">m</span><span class="carregando__a"><span class="carregando__letra">a</span><svg class="carregando__sol" viewBox="0 0 40 40" data-abre-sol><circle cx="20" cy="20" r="9" fill="currentColor"/><path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8 32 32M8 32l3.2-3.2M28.8 11.2 32 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></p>
+      <span class="carregando__fio" data-abre-fio><i></i></span>
+    </div>
+    <span class="carregando__disco" data-abre-disco></span>
+  </div>
+
+
+    <!-- topo: fundo chapado na cor da seção que passa embaixo (motion/topo.js), o fio de baixo, a marca (o nome com o
+       sol colado no canto do último a, como no mascote), a fita "Chama no zap" (passa do fio e cobre ele; no hover o
+       texto sai e o mascote sobe lá de dentro) e o menu -->
+  <header class="topo" data-topo data-cor="escuro">
+    <a class="marca" href="#topo" aria-label="Kusma Energia Solar, voltar ao início">
+      <span class="marca__nome" aria-hidden="true">kusm<span class="marca__a">a<svg class="marca__sol" viewBox="0 0 40 40"><circle cx="20" cy="20" r="9" fill="currentColor"/><path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8 32 32M8 32l3.2-3.2M28.8 11.2 32 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></span>
+    </a>
+
+    <div class="topo__acoes">
+      <a class="fita" href="#orcamento">
+        <span class="fita__texto" aria-hidden="true">Chama<br><span class="fita__no">no</span><br>zap</span>
+        <span class="so-leitor">Chama no zap: orçamento de energia solar pelo WhatsApp</span>
+        <span class="fita__patch" aria-hidden="true">
+          <img src="./media/mascote-oi-240.webp" alt="" width="240" height="314">
+          <svg class="fita__cara" viewBox="0 0 100 190">
+            <path d="M20 82 Q31 64 42 82M58 82 Q69 64 80 82" fill="none" stroke="#eefbff" stroke-width="6" stroke-linecap="round"/>
+            <path d="M32 102 Q50 110 68 99 Q66 128 50 130 Q34 129 32 102Z" fill="#eefbff"/>
+          </svg>
+        </span>
+      </a>
+      <button class="topo__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-abre>
+        <span class="so-leitor">Abrir o menu</span>
+        <span class="topo__traco" aria-hidden="true"></span>
+        <span class="topo__traco topo__traco--meio" aria-hidden="true"></span>
+        <span class="topo__traco" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-menu>
+    <nav class="menu__links" aria-label="Seções">
+      <a href="#servicos" data-menu-link>Benefícios</a>
+      <a href="#consertos" data-menu-link>Como funciona</a>
+      <a href="#precos" data-menu-link>O sistema</a>
+      <a href="#avaliacoes" data-menu-link>Mitos</a>
+      <a href="#duvidas" data-menu-link>Dúvidas</a>
+      <a href="#orcamento" data-menu-link>Orçamento</a>
+    </nav>
+    <div class="menu__pe">
+      <p>Kusma Energia Solar · Toledo, PR<br>Orçamento sem compromisso, pelo WhatsApp.</p>
+      <a class="botao botao--cheio" href="#orcamento" data-menu-link>Orçamento no zap <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+
+
+  <main>
+        <!-- hero: claro (off-white e bege, com o sol), o título em duas linhas com "luz solar" em serifa, e a casa de dois
+         andares com os painéis no telhado como peça principal. A casa não é uma imagem parada: o motion/casa.js desenha
+         ela em WebGL por cima do <img> (profundidade que acompanha o mouse, o brilho que varre os painéis, as janelas que
+         acendem uma a uma, as plantas que balançam, a luz que muda de lado). Em volta, quatro peças de interface que
+         flutuam cada uma no seu tempo (motion/hero.js), só com dado que a Kusma publicou: nada de percentual, prazo ou
+         parcela. O palco fica preso: o texto sobe com a rolagem e depois a cena inteira (.hero__cena) vira o cartão da
+         casa no começo dos números, com o laranja da seção aparecendo em volta (motion/passagem.js). -->
+    <section class="hero" id="topo" data-hero data-nav="transparente">
+      <div class="hero__palco" data-palco>
+        <div class="hero__cena" data-cena>
+          <!-- o céu: o clarão do sol, os raios que giram devagar, a luz que segue o mouse e o grão -->
+          <div class="hero__ceu" aria-hidden="true" data-abre-ceu>
+            <span class="hero__sol"></span>
+            <span class="hero__raios"></span>
+            <span class="hero__luz"></span>
+            <span class="hero__grao"></span>
+          </div>
+
+          <div class="hero__miolo" data-hero-texto>
+            <p class="hero__selo" data-abre-selo><span class="hero__selo-sol" aria-hidden="true"></span>Energia solar em Toledo, PR</p>
+            <h1 class="hero__titulo" aria-label="Transformando luz solar em energia" data-abre-titulo>
+              <span class="hero__linha" aria-hidden="true"><span class="palavra"><span>Transformando</span></span> <span class="palavra hero__serifa"><span>luz</span></span> <span class="palavra hero__serifa"><span>solar</span></span></span>
+              <span class="hero__linha" aria-hidden="true"><span class="palavra"><span>em</span></span> <span class="palavra"><span>energia</span></span></span>
+            </h1>
+            <p class="hero__sub" data-abre-sub>Qualidade e preço justo em energia solar. Mande sua conta de luz no WhatsApp e receba o orçamento, sem compromisso.</p>
+            <div class="hero__acoes" data-abre-acoes>
+              <a class="botao botao--cheio botao--grande" href="#orcamento">Pedir orçamento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <a class="botao botao--vazado botao--grande" href="#consertos">Como funciona</a>
+            </div>
+          </div>
+          <!-- o fundo do topo: o texto passa por baixo dela; é da cena e vira cartão com ela -->
+          <div class="hero__faixa" aria-hidden="true"></div>
+
+          <!-- a casa: a peça que a passagem leva até o cartão. As peças de interface ficam presas na caixa dela -->
+          <figure class="hero__casa" data-mascote data-casa>
+            <div class="casa__corpo" data-abre-casa>
+              <span class="casa__chao" aria-hidden="true"></span>
+              <img class="casa__foto" src="./media/casa-hero.webp" srcset="media/casa-hero-900.webp 900w, media/casa-hero.webp 1840w" sizes="(max-width: 760px) 118vw, 60vw" width="1840" height="1128" alt="Uma casa moderna de dois andares com painéis solares no telhado, as janelas acesas e um jardim na frente" fetchpriority="high">
+              <canvas class="casa__tela" data-casa-tela aria-hidden="true"></canvas>
+              <span class="casa__pulso" aria-hidden="true"></span>
+            </div>
+
+            <!-- as peças de interface: uma caixa só (some inteira quando a cena fecha), cada peça com a sua profundidade -->
+            <div class="hero__huds" data-huds>
+            <div class="hud hud--vida" data-hud="vida" data-prof="1.5">
+              <div class="hud__par"><div class="hud__boia"><div class="hud__cartao">
+                <svg class="hud__anel" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle class="hud__anel-fundo" cx="32" cy="32" r="27"/>
+                  <circle class="hud__anel-luz" cx="32" cy="32" r="27" pathLength="100" data-hud-anel/>
+                </svg>
+                <p class="hud__numero" aria-hidden="true"><span data-hud-conta="25">25</span><i>+</i></p>
+                <p class="hud__texto"><span class="so-leitor">Mais de 25 </span><b>anos</b> de vida útil<br>dos painéis solares</p>
+              </div></div></div>
+            </div>
+
+            <div class="hud hud--conta" data-hud="conta" data-prof="0.8">
+              <div class="hud__par"><div class="hud__boia"><div class="hud__cartao">
+                <p class="hud__rotulo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Conta de luz</p>
+                <div class="hud__barras" aria-hidden="true" data-hud-barras>
+                  <i style="--h: 100%"></i><i style="--h: 92%"></i><i style="--h: 96%"></i><i class="sol" style="--h: 52%"></i><i class="sol" style="--h: 34%"></i><i class="sol" style="--h: 24%"></i>
+                </div>
+                <p class="hud__texto">Gerando economia<br>para sua vida</p>
+              </div></div></div>
+            </div>
+
+            <div class="hud hud--geracao" data-hud="geracao" data-prof="1.1">
+              <div class="hud__par"><div class="hud__boia"><div class="hud__cartao">
+                <p class="hud__rotulo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>Do sol à tomada</p>
+                <!-- o sol do arco é uma peça de HTML por cima do desenho: anda só por transformação (para os lados num
+                     passo, para cima e para baixo em outro), sem redesenhar o SVG a cada quadro -->
+                <div class="hud__arco" aria-hidden="true">
+                  <svg viewBox="0 0 160 70">
+                    <path class="hud__arco-chao" d="M4 62h152"/>
+                    <path class="hud__arco-area" d="M10 62 Q80 -34 150 62Z"/>
+                    <path class="hud__arco-linha" d="M10 62 Q80 -34 150 62" pathLength="100" data-hud-arco/>
+                  </svg>
+                  <span class="hud__arco-sol"><i><b></b></i></span>
+                </div>
+                <p class="hud__texto">O painel gera em silêncio,<br>do nascer ao pôr do sol</p>
+              </div></div></div>
+            </div>
+
+            <a class="hud hud--zap" href="#orcamento" data-hud="zap" data-prof="1.9">
+              <span class="hud__par"><span class="hud__boia"><span class="hud__cartao">
+                <span class="hud__zap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.2L3.4 20.8l4.5-1.1A8.7 8.7 0 1 0 12 3.2Z"/><path d="M9 8.4c.3 2.9 2.4 5.6 5.6 6.6l1.3-1.5-2-1-.9.9c-1-.5-1.9-1.4-2.4-2.4l.9-.9-1-2z"/></svg></span>
+                <span class="hud__texto"><b>Orçamento sem <wbr>compromisso</b><br><span class="hud__so-largo">direto pelo WhatsApp</span></span>
+                <svg class="hud__seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+              </span></span></span>
+            </a>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- números: a abertura fica presa enquanto o hero vira o cartão do mascote (o lugar dele é o .numeros__cartao, vazio:
+         o cartão de verdade é a cena do hero, motion/passagem.js), e o título (o slogan do logo da Kusma) sobe do pé da
+         tela colado na borda de baixo do cartão. Depois, cartões escuros e brancos em duas fileiras desencontradas, e o
+         mascote de frente espia do cartão branco do orçamento, com a cara viva (motion/rosto.js).
+         Nada aqui é número da empresa que ela não tenha publicado: os 25 anos vêm de um post da própria Kusma. -->
+    <section class="numeros secao" id="numeros" aria-labelledby="numeros-titulo" data-nav="marca">
+      <div class="numeros__trilho" data-numeros-trilho>
+        <div class="numeros__palco">
+          <div class="numeros__cartao" data-numeros-cartao></div>
+          <h2 class="titulo-2 numeros__titulo" id="numeros-titulo" data-numeros-titulo>
+            <span class="linha"><span>Gerando economia</span></span>
+            <span class="linha"><span class="cor">para sua vida.</span></span>
+          </h2>
+        </div>
+      </div>
+      <div class="miolo">
+        <div class="bento">
+          <article class="bento__item bento__item--escuro bento__item--consertos" data-entra="suave">
+            <p class="bento__numero">25 anos<span class="cor">+</span></p>
+            <p class="bento__texto">de vida útil dos painéis. É energia do sol, por décadas, para tudo o que liga na tomada:</p>
+            <ul class="bento__modelos" aria-label="O que a energia solar abastece">
+              <li>Geladeira</li><li>Chuveiro</li><li>Ar-condicionado</li>
+              <li>Iluminação</li><li>Televisão</li><li>Lava-roupas</li>
+              <li>Computador</li><li>Freezer</li><li>Micro-ondas</li>
+              <li>Ventilador</li><li>Portão</li><li>Bomba d'água</li>
+              <li>Forno</li><li>Carregadores</li><li>Ferro de passar</li>
+            </ul>
+          </article>
+
+          <article class="bento__item bento__item--escuro bento__item--nota" data-entra="suave">
+            <p class="bento__numero">Zero</p>
+            <p class="bento__texto">barulho, fumaça ou combustível. O painel gera energia parado, em silêncio, só com a luz do sol</p>
+            <ul class="bento__zeros" aria-hidden="true">
+              <li><svg class="icone"><use href="#i-silencio"/></svg></li>
+              <li><svg class="icone"><use href="#i-campo"/></svg></li>
+              <li><svg class="icone"><use href="#i-sol"/></svg></li>
+            </ul>
+          </article>
+
+          <article class="bento__item bento__item--claro bento__item--garantia" data-entra="suave">
+            <p class="bento__numero">1 <span class="cor">foto</span></p>
+            <p class="bento__texto">da conta de luz no zap, e a Kusma monta o seu orçamento. Sem compromisso.</p>
+            <figure class="mascote bento__mascote" data-mascote-frente aria-hidden="true">
+              <div class="mascote__corpo">
+                <img src="./media/mascote-frente-520.webp" srcset="media/mascote-frente-520.webp 520w, media/mascote-frente.webp 900w" sizes="(max-width: 760px) 40vw, 180px" width="900" height="1178" alt="" loading="lazy">
+                <div class="rosto" data-rosto aria-hidden="true"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento__item bento__item--claro bento__item--tempo" data-entra="suave">
+            <img class="bento__adesivo" src="./media/adesivo-sol.webp" alt="" width="360" height="360" loading="lazy">
+            <p class="bento__numero">24 <span class="cor">h</span></p>
+            <p class="bento__texto">De dia o painel gera. O que sobra vira crédito na conta de luz e cobre a noite</p>
+          </article>
+
+          <article class="bento__item bento__item--funda bento__item--time" data-entra="suave">
+            <p class="bento__numero">Toledo, PR</p>
+            <div class="bento__pe">
+              <p class="bento__texto">É daqui que a Kusma atende. As instalações e as dicas ficam no Instagram</p>
+              <a class="bento__insta" href="https://www.instagram.com/kusma.solar/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-insta"/></svg>@kusma.solar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- compromissos (a seção ainda se chama "bancada" no código): o título é a segunda frase da bio da Kusma, com dois
+         adesivos soltos em volta, e três compromissos em cartões brancos, cada um com a caixa marcada -->
+    <section class="bancada secao" id="bancada" aria-labelledby="bancada-titulo" data-nav="escuro">
+      <div class="miolo">
+        <div class="bancada__cabeca">
+          <h2 class="titulo-2" id="bancada-titulo" data-entra>
+            <span class="linha"><span>Qualidade</span></span>
+            <span class="linha"><span class="cor">e preço justo</span></span>
+          </h2>
+          <img class="adesivo bancada__adesivo bancada__adesivo--e" src="./media/adesivo-painel.webp" alt="" width="360" height="360" loading="lazy" data-adesivo>
+          <img class="adesivo bancada__adesivo bancada__adesivo--d" src="./media/adesivo-sol.webp" alt="" width="360" height="360" loading="lazy" data-adesivo>
+        </div>
+        <ul class="checks">
+          <li class="check" data-entra="suave">
+            <span class="check__caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5 10 16.5 18 7.5"/></svg></span>
+            <p>Orçamento sem compromisso, pelo WhatsApp</p>
+          </li>
+          <li class="check" data-entra="suave" data-atraso="0.08">
+            <span class="check__caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5 10 16.5 18 7.5"/></svg></span>
+            <p>Sistema calculado pela sua conta de luz, do seu tamanho</p>
+          </li>
+          <li class="check" data-entra="suave" data-atraso="0.16">
+            <span class="check__caixa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 12.5 10 16.5 18 7.5"/></svg></span>
+            <p>Tudo explicado antes de fechar, sem letra miúda</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+        <!-- benefícios (a seção ainda se chama "servicos" no código): o título, os benefícios em pílulas (todas levam ao
+         orçamento; as de "Para casa", "Para comércio"... já marcam o tipo de imóvel), o mascote espiando das duas bordas
+         com a cara viva e a faixa com as frases da Kusma, só em texto -->
+    <section class="servicos secao" id="servicos" aria-labelledby="servicos-titulo" data-nav="marca">
+      <figure class="mascote servicos__patch servicos__patch--e" data-espia="heroi" aria-hidden="true">
+        <div class="mascote__corpo">
+          <img src="./media/mascote-heroi-640.webp" srcset="media/mascote-heroi-640.webp 640w, media/mascote-heroi.webp 1100w" sizes="(max-width: 760px) 34vw, 300px" width="1100" height="1449" alt="" loading="lazy">
+          <div class="rosto" data-rosto aria-hidden="true"></div>
+        </div>
+      </figure>
+      <figure class="mascote servicos__patch servicos__patch--d" data-espia="oi" aria-hidden="true">
+        <div class="mascote__corpo">
+          <img src="./media/mascote-oi-560.webp" srcset="media/mascote-oi-560.webp 560w, media/mascote-oi.webp 1000w" sizes="(max-width: 760px) 32vw, 270px" width="1000" height="1307" alt="" loading="lazy">
+          <div class="rosto" data-rosto aria-hidden="true"></div>
+        </div>
+      </figure>
+
+      <div class="miolo">
+        <h2 class="titulo-2 servicos__titulo" id="servicos-titulo" data-entra>
+          <span class="linha"><span>Do telhado</span></span>
+          <span class="linha"><span class="servicos__cor">à tomada</span></span>
+        </h2>
+        <ul class="pilulas" aria-label="O que a energia solar traz" data-entra-manual>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-moeda"/></svg>Conta de luz menor</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-campo"/></svg>Energia limpa</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-valor"/></svg>Imóvel valorizado</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-relogio"/></svg>Painéis para 25 anos ou mais</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-silencio"/></svg>Sem barulho</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-chave"/></svg>Pouca manutenção</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-chuva"/></svg>Gera até em dia nublado</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-celular"/></svg>Produção no celular</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-raio"/></svg>Créditos de energia</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento" data-defeito="casa"><svg class="icone" aria-hidden="true"><use href="#i-casa"/></svg>Para casa</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento" data-defeito="comercio"><svg class="icone" aria-hidden="true"><use href="#i-loja"/></svg>Para comércio</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento" data-defeito="industria"><svg class="icone" aria-hidden="true"><use href="#i-fabrica"/></svg>Para indústria</a></li>
+          <li data-entra="suave"><a class="pilula" href="#orcamento" data-defeito="rural"><svg class="icone" aria-hidden="true"><use href="#i-campo"/></svg>Para o campo</a></li>
+        </ul>
+      </div>
+
+      <div class="marcas">
+        <p class="marcas__titulo">Kusma · instalações de energia solar</p>
+        <p class="so-leitor">Transformando luz solar em energia. Qualidade e preço justo. Gerando economia para sua vida. Toledo, Paraná.</p>
+        <div class="faixa" aria-hidden="true">
+          <div class="faixa__trilho" data-faixa>
+            <span>Luz solar</span><span>Energia</span><span>Qualidade</span><span>Preço justo</span><span>Economia</span><span>Toledo, PR</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+        <!-- como funciona (a seção ainda se chama "consertos" no código): o filtro em pílulas e os cartões largos que ficam
+         presos e se empilham (o de trás encolhe e escurece). Cada passo tem a sua cena 3D (fonte/render/casa.mjs): a ilha
+         com a casa, a conta de luz com as moedas, a casa de lado à noite e o telhado visto de cima na chuva. Em cada
+         cartão, um par no mesmo enquadramento: quando o cartão assenta, a imagem vira em ladrilhos para a segunda
+         (motion/consertos.js); os dois botões viram de novo na mão. Por cima do segundo lado, uma camada viva
+         (.caso__vivo, só transformação e opacidade): o brilho nos painéis, as moedas caindo na pilha, as estrelas e a
+         chuva. Os lugares dessas peças são frações da imagem, as que o casa.mjs imprime ao renderizar.
+         São ilustrações, não fotos de obra da Kusma; nenhuma tem valor, cifra ou número. -->
+    <section class="consertos secao" id="consertos" aria-labelledby="consertos-titulo" data-nav="escuro" data-cena>
+      <div class="miolo">
+        <h2 class="titulo-2" id="consertos-titulo" data-entra>
+          <span class="linha"><span>Como funciona</span></span>
+          <span class="linha"><span class="cor">na prática</span></span>
+        </h2>
+        <div class="filtro" role="group" aria-label="Filtrar os passos" data-entra="suave">
+          <button class="filtro__pilula is-ativa" type="button" aria-pressed="true" data-filtro="todos"><svg class="icone" aria-hidden="true"><use href="#i-estrela"/></svg>Tudo</button>
+          <button class="filtro__pilula" type="button" aria-pressed="false" data-filtro="painel"><svg class="icone" aria-hidden="true"><use href="#i-painel"/></svg>Painéis</button>
+          <button class="filtro__pilula" type="button" aria-pressed="false" data-filtro="credito"><svg class="icone" aria-hidden="true"><use href="#i-moeda"/></svg>Créditos</button>
+          <button class="filtro__pilula" type="button" aria-pressed="false" data-filtro="noite"><svg class="icone" aria-hidden="true"><use href="#i-lua"/></svg>Noite</button>
+          <button class="filtro__pilula" type="button" aria-pressed="false" data-filtro="chuva"><svg class="icone" aria-hidden="true"><use href="#i-chuva"/></svg>Chuva</button>
+        </div>
+
+        <ol class="casos" data-casos>
+          <li class="caso" data-tipo="painel">
+            <article class="caso__cartao" aria-labelledby="caso-painel">
+              <div class="caso__texto">
+                <p class="caso__aparelho">Passo 1 · no telhado</p>
+                <h3 class="caso__titulo" id="caso-painel">O telhado vira usina</h3>
+                <p class="caso__resumo">Os painéis ficam no telhado e transformam a luz do sol em eletricidade. Quanto mais sol, mais energia.</p>
+                <ul class="caso__dados">
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-sol"/></svg>Só precisa de luz</li>
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-relogio"/></svg>Painéis para 25 anos ou mais</li>
+                </ul>
+                <a class="botao botao--cheio caso__botao" href="#orcamento">Quero no meu telhado <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seta"/></svg></a>
+              </div>
+              <div class="caso__foto" data-ladrilhos data-antes="/media/conserto-painel-antes" data-depois="/media/conserto-painel-depois">
+                <img class="caso__img" src="./media/conserto-painel-antes-720.webp" srcset="media/conserto-painel-antes-720.webp 720w, media/conserto-painel-antes-1080.webp 1080w" sizes="(max-width: 760px) 90vw, 560px" width="1080" height="720" alt="Ilustração 3D: uma casinha com o telhado vazio; depois, a mesma casa com dez painéis solares no telhado e o inversor na parede" loading="lazy">
+                <!-- vivo: o brilho que atravessa os painéis -->
+                <div class="caso__vivo vivo-painel" aria-hidden="true" data-vivo="depois"><i></i></div>
+                <div class="caso__troca" role="group" aria-label="Trocar a ilustração">
+                  <button type="button" aria-pressed="true" data-lado="antes">Sem painel</button>
+                  <button type="button" aria-pressed="false" data-lado="depois">Com painel</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="caso" data-tipo="credito">
+            <article class="caso__cartao" aria-labelledby="caso-credito">
+              <div class="caso__texto">
+                <p class="caso__aparelho">Passo 2 · sobrou energia</p>
+                <h3 class="caso__titulo" id="caso-credito">Sobrou? Vira crédito</h3>
+                <p class="caso__resumo">De dia a casa usa a energia na hora em que ela é gerada. O que sobra vai para a rede da distribuidora e volta como crédito na conta de luz.</p>
+                <ul class="caso__dados">
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-raio"/></svg>Usa na hora</li>
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-moeda"/></svg>A sobra vira crédito</li>
+                </ul>
+                <a class="botao botao--cheio caso__botao" href="#orcamento">Quero gerar a minha <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seta"/></svg></a>
+              </div>
+              <div class="caso__foto" data-ladrilhos data-antes="/media/conserto-credito-antes" data-depois="/media/conserto-credito-depois">
+                <img class="caso__img" src="./media/conserto-credito-antes-720.webp" srcset="media/conserto-credito-antes-720.webp 720w, media/conserto-credito-antes-1080.webp 1080w" sizes="(max-width: 760px) 90vw, 560px" width="1080" height="720" alt="Ilustração 3D: uma casinha com painéis, a conta de luz em pé e uma lâmpada acesa, com a energia indo do telhado para dentro da casa; depois, a sobra indo da casa para a conta de luz, que ganha um selo de crédito e pilhas de moedas ao lado" loading="lazy">
+                <!-- vivo: as moedas caem da moeda do "+" nas pilhas, com o "+" subindo e o selo de crédito pulsando -->
+                <div class="caso__vivo vivo-credito" aria-hidden="true" data-vivo="depois">
+                  <span class="vivo-credito__anel"></span>
+                  <span class="vivo-credito__cai vivo-credito__cai--a"><svg class="moeda" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffc531"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#ffe08a" stroke-width="2.4"/><path d="M20 12v16M12 20h16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
+                  <span class="vivo-credito__cai vivo-credito__cai--b"><svg class="moeda" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffc531"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#ffe08a" stroke-width="2.4"/><path d="M20 12v16M12 20h16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
+                  <span class="vivo-credito__cai vivo-credito__cai--c"><svg class="moeda" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#ffc531"/><circle cx="20" cy="20" r="14.5" fill="none" stroke="#ffe08a" stroke-width="2.4"/><path d="M20 12v16M12 20h16" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></svg></span>
+                  <span class="vivo-credito__brilho vivo-credito__brilho--a"></span>
+                  <span class="vivo-credito__brilho vivo-credito__brilho--b"></span>
+                  <span class="vivo-credito__brilho vivo-credito__brilho--c"></span>
+                  <span class="vivo-credito__mais vivo-credito__mais--a"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+                  <span class="vivo-credito__mais vivo-credito__mais--b"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+                  <span class="vivo-credito__mais vivo-credito__mais--c"><svg viewBox="0 0 20 20"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round"/></svg></span>
+                </div>
+                <div class="caso__troca" role="group" aria-label="Trocar a ilustração">
+                  <button type="button" aria-pressed="true" data-lado="antes">Usando</button>
+                  <button type="button" aria-pressed="false" data-lado="depois">Sobrando</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="caso" data-tipo="noite">
+            <article class="caso__cartao" aria-labelledby="caso-noite">
+              <div class="caso__texto">
+                <p class="caso__aparelho">Passo 3 · sem sol</p>
+                <h3 class="caso__titulo" id="caso-noite">De noite, a rede devolve</h3>
+                <p class="caso__resumo">Sem sol, o painel descansa. A casa puxa energia da rede, e os créditos que sobraram de dia abatem esse consumo.</p>
+                <ul class="caso__dados">
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-lua"/></svg>À noite, energia da rede</li>
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-moeda"/></svg>Abatida com os créditos</li>
+                </ul>
+                <a class="botao botao--cheio caso__botao" href="#orcamento">Quero meu orçamento <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seta"/></svg></a>
+              </div>
+              <div class="caso__foto" data-ladrilhos data-antes="/media/conserto-noite-antes" data-depois="/media/conserto-noite-depois">
+                <img class="caso__img" src="./media/conserto-noite-antes-720.webp" srcset="media/conserto-noite-antes-720.webp 720w, media/conserto-noite-antes-1080.webp 1080w" sizes="(max-width: 760px) 90vw, 560px" width="1080" height="720" alt="Ilustração 3D: a casa vista de lado ao entardecer, mandando energia para o poste da rede; depois, a mesma casa de noite, com as janelas acesas e a energia voltando do poste" loading="lazy">
+                <!-- vivo: as estrelas piscam -->
+                <div class="caso__vivo vivo-noite" aria-hidden="true" data-vivo="depois">
+                  <i style="left: 27%; top: 6%; --t: 1.9s; --d: -0.4s"></i><i style="left: 47%; top: 9%; --t: 2.6s; --d: -1.2s"></i><i style="left: 61%; top: 4.5%; --t: 2.1s; --d: -0.9s"></i><i style="left: 88%; top: 8%; --t: 2.9s; --d: -2s"></i><i style="left: 93.5%; top: 27%; --t: 2.3s; --d: -0.2s"></i><i style="left: 96%; top: 47%; --t: 3.1s; --d: -1.6s"></i><i style="left: 4.5%; top: 39%; --t: 2.4s; --d: -1.1s"></i>
+                </div>
+                <div class="caso__troca" role="group" aria-label="Trocar a ilustração">
+                  <button type="button" aria-pressed="true" data-lado="antes">Tarde</button>
+                  <button type="button" aria-pressed="false" data-lado="depois">Noite</button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="caso" data-tipo="chuva">
+            <article class="caso__cartao" aria-labelledby="caso-chuva">
+              <div class="caso__texto">
+                <p class="caso__aparelho">A dúvida de sempre</p>
+                <h3 class="caso__titulo" id="caso-chuva">Choveu, e agora?</h3>
+                <p class="caso__resumo">Em dia nublado ou de chuva o painel gera menos, mas continua gerando. E a chuva ainda ajuda a lavar os painéis.</p>
+                <ul class="caso__dados">
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-chuva"/></svg>Gera menos, mas gera</li>
+                  <li><svg class="icone" aria-hidden="true"><use href="#i-agua"/></svg>A chuva lava o painel</li>
+                </ul>
+                <a class="botao botao--cheio caso__botao" href="#orcamento">Tirar dúvida no zap <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seta"/></svg></a>
+              </div>
+              <div class="caso__foto" data-ladrilhos data-antes="/media/conserto-chuva-antes" data-depois="/media/conserto-chuva-depois">
+                <img class="caso__img" src="./media/conserto-chuva-antes-720.webp" srcset="media/conserto-chuva-antes-720.webp 720w, media/conserto-chuva-antes-1080.webp 1080w" sizes="(max-width: 760px) 90vw, 560px" width="1080" height="720" alt="Ilustração 3D: o telhado com os painéis visto de cima num dia de sol; depois, com nuvens, chuva e gotas no vidro, e a energia ainda saindo dos painéis, mais fraca" loading="lazy">
+                <!-- vivo: a chuva cai -->
+                <div class="caso__vivo vivo-chuva" aria-hidden="true" data-vivo="depois">
+                  <i style="left: 6%; --t: 0.95s; --d: -0.2s"></i><i style="left: 15%; --t: 1.2s; --d: -0.8s"></i><i style="left: 25%; --t: 0.85s; --d: -0.5s"></i><i style="left: 34%; --t: 1.1s; --d: -0.1s"></i><i style="left: 44%; --t: 0.9s; --d: -0.7s"></i><i style="left: 53%; --t: 1.25s; --d: -0.35s"></i><i style="left: 62%; --t: 1s; --d: -0.9s"></i><i style="left: 71%; --t: 0.88s; --d: -0.15s"></i><i style="left: 80%; --t: 1.15s; --d: -0.6s"></i><i style="left: 89%; --t: 0.97s; --d: -0.45s"></i><i style="left: 97%; --t: 1.3s; --d: -1s"></i>
+                </div>
+                <div class="caso__troca" role="group" aria-label="Trocar a ilustração">
+                  <button type="button" aria-pressed="true" data-lado="antes">Sol</button>
+                  <button type="button" aria-pressed="false" data-lado="depois">Chuva</button>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+
+        <!-- o sistema (a seção ainda se chama "precos" no código): quatro cartões escuros com o selo de estrela, um para
+         cada peça de um sistema solar (sem preço: o orçamento sai da conta de luz de cada um); embaixo, a faixa laranja
+         de chamada com o mascote saindo pela borda de cima -->
+    <section class="precos secao" id="precos" aria-labelledby="precos-titulo" data-nav="escuro">
+      <div class="miolo">
+        <h2 class="titulo-2" id="precos-titulo" data-entra>
+          <span class="linha"><span>O que vai</span></span>
+          <span class="linha"><span class="cor">no seu telhado</span></span>
+        </h2>
+        <ul class="planos">
+          <li class="cartao plano" data-entra="suave">
+            <span class="plano__selo" aria-hidden="true"><svg class="plano__estrela" viewBox="0 0 52 52"><polygon points="26.0,1.0 31.3,6.2 38.5,4.3 40.5,11.5 47.7,13.5 45.8,20.7 51.0,26.0 45.8,31.3 47.7,38.5 40.5,40.5 38.5,47.7 31.3,45.8 26.0,51.0 20.7,45.8 13.5,47.7 11.5,40.5 4.3,38.5 6.2,31.3 1.0,26.0 6.2,20.7 4.3,13.5 11.5,11.5 13.5,4.3 20.7,6.2"/></svg><svg class="icone"><use href="#i-painel"/></svg></span>
+            <h3 class="plano__nome">Painéis solares</h3>
+            <p class="plano__texto">Captam a luz do sol e geram a eletricidade.</p>
+            <ul class="plano__lista">
+              <li>Ficam no telhado ou no solo</li>
+              <li>Geram até em dia nublado</li>
+              <li>Sem peça que se mexe, sem barulho</li>
+              <li>Vida útil de 25&nbsp;anos ou mais</li>
+            </ul>
+            <p class="plano__preco"><span>peça</span> 1 de 4</p>
+          </li>
+          <li class="cartao plano" data-entra="suave" data-atraso="0.06">
+            <span class="plano__selo" aria-hidden="true"><svg class="plano__estrela" viewBox="0 0 52 52"><polygon points="26.0,1.0 31.3,6.2 38.5,4.3 40.5,11.5 47.7,13.5 45.8,20.7 51.0,26.0 45.8,31.3 47.7,38.5 40.5,40.5 38.5,47.7 31.3,45.8 26.0,51.0 20.7,45.8 13.5,47.7 11.5,40.5 4.3,38.5 6.2,31.3 1.0,26.0 6.2,20.7 4.3,13.5 11.5,11.5 13.5,4.3 20.7,6.2"/></svg><svg class="icone"><use href="#i-inversor"/></svg></span>
+            <h3 class="plano__nome">Inversor</h3>
+            <p class="plano__texto">Transforma a energia dos painéis na energia da tomada.</p>
+            <ul class="plano__lista">
+              <li>Fica na parede, perto do quadro de luz</li>
+              <li>Liga e desliga sozinho com o sol</li>
+              <li>Registra quanto o sistema gerou</li>
+              <li>Envia os dados para o aplicativo</li>
+            </ul>
+            <p class="plano__preco"><span>peça</span> 2 de 4</p>
+          </li>
+          <li class="cartao plano" data-entra="suave" data-atraso="0.12">
+            <span class="plano__selo" aria-hidden="true"><svg class="plano__estrela" viewBox="0 0 52 52"><polygon points="26.0,1.0 31.3,6.2 38.5,4.3 40.5,11.5 47.7,13.5 45.8,20.7 51.0,26.0 45.8,31.3 47.7,38.5 40.5,40.5 38.5,47.7 31.3,45.8 26.0,51.0 20.7,45.8 13.5,47.7 11.5,40.5 4.3,38.5 6.2,31.3 1.0,26.0 6.2,20.7 4.3,13.5 11.5,11.5 13.5,4.3 20.7,6.2"/></svg><svg class="icone"><use href="#i-telhado"/></svg></span>
+            <h3 class="plano__nome">Estrutura e cabos</h3>
+            <p class="plano__texto">Prendem os painéis e levam a energia até o quadro.</p>
+            <ul class="plano__lista">
+              <li>Fixação certa para cada telhado</li>
+              <li>Cerâmica, metálico, fibrocimento ou solo</li>
+              <li>Cabos e proteções do sistema</li>
+              <li>Tudo dimensionado no projeto</li>
+            </ul>
+            <p class="plano__preco"><span>peça</span> 3 de 4</p>
+          </li>
+          <li class="cartao plano" data-entra="suave" data-atraso="0.18">
+            <span class="plano__selo" aria-hidden="true"><svg class="plano__estrela" viewBox="0 0 52 52"><polygon points="26.0,1.0 31.3,6.2 38.5,4.3 40.5,11.5 47.7,13.5 45.8,20.7 51.0,26.0 45.8,31.3 47.7,38.5 40.5,40.5 38.5,47.7 31.3,45.8 26.0,51.0 20.7,45.8 13.5,47.7 11.5,40.5 4.3,38.5 6.2,31.3 1.0,26.0 6.2,20.7 4.3,13.5 11.5,11.5 13.5,4.3 20.7,6.2"/></svg><svg class="icone"><use href="#i-celular"/></svg></span>
+            <h3 class="plano__nome">Monitoramento</h3>
+            <p class="plano__texto">A produção do sistema na palma da mão.</p>
+            <ul class="plano__lista">
+              <li>Aplicativo no celular</li>
+              <li>Geração do dia e do mês</li>
+              <li>Mostra logo se a produção cair</li>
+              <li>Você acompanha de onde estiver</li>
+            </ul>
+            <p class="plano__preco"><span>peça</span> 4 de 4</p>
+          </li>
+        </ul>
+
+        <aside class="chamada" aria-labelledby="chamada-titulo" data-entra="suave">
+          <h3 class="chamada__titulo" id="chamada-titulo">Quanto dá<br><span>na sua conta?</span></h3>
+          <div class="chamada__corpo">
+            <p>Manda uma foto da conta de luz no zap. A Kusma calcula o sistema do seu tamanho e responde com o orçamento, sem compromisso.</p>
+            <a class="botao botao--cheio chamada__botao" href="https://wa.me/5545999828690?text=Oi%2C%20Kusma%21%20Vou%20mandar%20a%20foto%20da%20minha%20conta%20de%20luz%20para%20o%20or%C3%A7amento%20de%20energia%20solar." target="_blank" rel="noopener">Mandar a conta no zap <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-seta"/></svg></a>
+          </div>
+          <div class="chamada__patch" aria-hidden="true">
+            <figure class="mascote chamada__mascote" data-mascote-chamada aria-hidden="true">
+              <div class="mascote__corpo">
+                <img src="./media/mascote-pulo-520.webp" srcset="media/mascote-pulo-520.webp 520w, media/mascote-pulo.webp 900w" sizes="(max-width: 900px) 170px, 200px" width="900" height="1094" alt="" loading="lazy">
+                <div class="rosto" data-rosto></div>
+              </div>
+            </figure>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+
+        <!-- mito ou verdade (a seção ainda se chama "avaliacoes" no código): um baralho de cartões escuros inclinados, um
+         para cada dúvida que a Kusma responde nos posts dela. Arrasta o de cima para o lado (ou usa as setas do teclado,
+         ou os pontos) e ele vai para o fundo; o ponto ativo é a carinha do mascote (motion/avaliacoes.js).
+         Não são avaliações de clientes: quando a Kusma mandar depoimentos reais, eles entram aqui no mesmo formato. -->
+    <section class="avaliacoes secao" id="avaliacoes" aria-labelledby="avaliacoes-titulo" data-nav="marca">
+      <div class="miolo">
+        <h2 class="titulo-2 avaliacoes__titulo" id="avaliacoes-titulo" data-entra>
+          <span class="linha"><span>Mito</span></span>
+          <span class="linha"><span class="avaliacoes__cor">ou verdade?</span></span>
+        </h2>
+
+        <div class="baralho" data-baralho data-entra="suave" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Mitos e verdades sobre energia solar. Use as setas para trocar.">
+          <article class="depo" aria-roledescription="slide" aria-label="1 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">01</span>
+              <div class="depo__quem"><p class="depo__nome">O sistema faz barulho?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--mito">Mito</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">O painel trabalha <span>em silêncio.</span></p>
+              <p class="depo__texto">Painel solar não tem peça que se mexe. Só o inversor faz um zumbido baixinho enquanto gera, e ele fica num canto da parede.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="2 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">02</span>
+              <div class="depo__quem"><p class="depo__nome">Choveu, e agora?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--calma">Calma</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">Gera menos, <span>mas gera.</span></p>
+              <p class="depo__texto">O painel funciona com a claridade, não só com sol forte. Em dia nublado a produção cai, e no balanço do mês os dias de sol compensam.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="3 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">03</span>
+              <div class="depo__quem"><p class="depo__nome">Dá para monitorar a produção?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--verdade">Verdade</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">A produção aparece <span>no celular.</span></p>
+              <p class="depo__texto">O inversor manda os dados para um aplicativo. Você vê quanto o sistema gerou no dia e no mês, de onde estiver.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="4 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">04</span>
+              <div class="depo__quem"><p class="depo__nome">Quanto tempo dura um painel?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--verdade">Verdade</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">Painel é feito <span>para décadas.</span></p>
+              <p class="depo__texto">A vida útil passa de 25 anos. Para render bem esse tempo todo, o segredo é limpeza de vez em quando e uma revisão periódica.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="5 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">05</span>
+              <div class="depo__quem"><p class="depo__nome">Energia solar ainda vale a pena?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--depende">Depende</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">A conta se faz <span>caso a caso.</span></p>
+              <p class="depo__texto">Depende de quanto você gasta de luz e do seu telhado. Por isso o orçamento parte da sua conta: você vê os números antes de decidir.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pontos" role="group" aria-label="Escolher a dúvida" data-pontos data-entra="suave">
+          <button type="button" class="ponto is-ativo" aria-label="Dúvida 1 de 5" aria-current="true"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 2 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 3 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 4 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 5 de 5"></button>
+        </div>
+        <p class="so-leitor" aria-live="polite" data-baralho-aviso></p>
+      </div>
+    </section>
+
+
+        <!-- orçamento: o tipo de imóvel e a faixa da conta de luz em pílulas; "Mandar no zap" abre o WhatsApp da Kusma com
+         a mensagem pronta (motion/orcamento.js). Aqui não aparece preço: o sistema é calculado pela conta de cada um,
+         e quem passa o valor é a Kusma. O mascote de mãos na cintura olha o cursor e sorri quando as duas respostas
+         estão marcadas. O número do WhatsApp fica no data-zap, para trocar num lugar só. -->
+    <section class="orcamento secao" id="orcamento" aria-labelledby="orcamento-titulo" data-nav="escuro">
+      <div class="miolo orcamento__grade">
+        <div class="orcamento__texto">
+          <h2 class="titulo-2 orcamento__titulo" id="orcamento-titulo" data-entra>
+            <span class="linha"><span class="cor">Seu orçamento</span></span>
+            <span class="linha"><span>começa aqui</span></span>
+          </h2>
+          <form class="calc" data-calc data-entra="suave" data-zap="5545999828690">
+            <fieldset class="calc__grupo">
+              <legend class="calc__pergunta">Onde vai o sistema?</legend>
+              <div class="calc__opcoes">
+                <label class="calc__op"><input type="radio" name="imovel" value="casa"><span><svg class="icone" aria-hidden="true"><use href="#i-casa"/></svg>Casa</span></label>
+                <label class="calc__op"><input type="radio" name="imovel" value="comercio"><span><svg class="icone" aria-hidden="true"><use href="#i-loja"/></svg>Comércio</span></label>
+                <label class="calc__op"><input type="radio" name="imovel" value="industria"><span><svg class="icone" aria-hidden="true"><use href="#i-fabrica"/></svg>Indústria</span></label>
+                <label class="calc__op"><input type="radio" name="imovel" value="rural"><span><svg class="icone" aria-hidden="true"><use href="#i-campo"/></svg>Campo</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="calc__grupo">
+              <legend class="calc__pergunta">Quanto vem na conta de luz, por mês?</legend>
+              <div class="calc__opcoes">
+                <label class="calc__op"><input type="radio" name="conta" value="ate300"><span>Até R$ 300</span></label>
+                <label class="calc__op"><input type="radio" name="conta" value="300a600"><span>R$ 300 a 600</span></label>
+                <label class="calc__op"><input type="radio" name="conta" value="600a1000"><span>R$ 600 a 1.000</span></label>
+                <label class="calc__op"><input type="radio" name="conta" value="mais1000"><span>Mais de R$ 1.000</span></label>
+                <label class="calc__op"><input type="radio" name="conta" value="naosei"><span>Não sei</span></label>
+              </div>
+            </fieldset>
+            <div class="calc__resultado" aria-live="polite" data-resultado>
+              <p class="calc__valor" data-valor>Escolha o imóvel e a faixa da conta.</p>
+              <p class="calc__nota" data-nota>O orçamento é sem compromisso e sai pelo WhatsApp.</p>
+            </div>
+            <div class="calc__acoes">
+              <a class="botao botao--cheio botao--grande" href="https://wa.me/5545999828690" target="_blank" rel="noopener" data-mandar><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-zap"/></svg>Mandar no zap</a>
+              <a class="botao botao--vazado botao--grande" href="#consertos">Como funciona</a>
+            </div>
+          </form>
+        </div>
+        <figure class="mascote orcamento__patch" data-mascote-cintura aria-hidden="true">
+          <div class="mascote__corpo">
+            <img src="./media/mascote-cintura-520.webp" srcset="media/mascote-cintura-520.webp 520w, media/mascote-cintura.webp 900w" sizes="(max-width: 760px) 56vw, 380px" width="900" height="1310" alt="" loading="lazy">
+            <div class="rosto" data-rosto aria-hidden="true"></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+
+        <!-- dúvidas: linhas escuras arredondadas com a bola laranja de "?" e o botão redondo de "+", que vira "×" aberto;
+         a resposta desce com a altura animada (motion/duvidas.js). As respostas só dizem o que a Kusma publicou ou o
+         que vale para qualquer sistema solar ligado à rede: nada de preço, prazo, porcentagem ou financiamento. -->
+    <section class="duvidas secao" id="duvidas" aria-labelledby="duvidas-titulo" data-nav="escuro">
+      <div class="miolo">
+        <h2 class="titulo-2" id="duvidas-titulo" data-entra>
+          <span class="linha"><span>Ficou alguma</span></span>
+          <span class="linha"><span class="cor">dúvida?</span></span>
+        </h2>
+        <ul class="perguntas" data-perguntas>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-1" id="pergunta-1">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">Como peço um orçamento?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-1" role="region" aria-labelledby="pergunta-1" hidden>
+              <p>Pelo WhatsApp. Manda uma foto da conta de luz e conta onde o sistema vai ficar: casa, comércio, indústria ou campo. A Kusma calcula o sistema e te passa o orçamento, sem compromisso.</p>
+            </div>
+          </li>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-2" id="pergunta-2">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">Quanto custa um sistema de energia solar?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-2" role="region" aria-labelledby="pergunta-2" hidden>
+              <p>Depende do seu consumo. Cada sistema é calculado pela conta de luz, então o valor muda de um imóvel para o outro. Por isso não tem tabela aqui: o preço certo sai no orçamento, e ele é sem compromisso.</p>
+            </div>
+          </li>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-3" id="pergunta-3">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">Precisa de manutenção?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-3" role="region" aria-labelledby="pergunta-3" hidden>
+              <p>Pouca. O painel não tem peça que se mexe, e o cuidado principal é manter os painéis limpos para o desempenho não cair. A vida útil deles passa de 25 anos.</p>
+            </div>
+          </li>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-4" id="pergunta-4">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">E à noite, ou quando chove?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-4" role="region" aria-labelledby="pergunta-4" hidden>
+              <p>Com tempo nublado ou chuva o painel continua gerando, só que menos. À noite ele não gera: a energia vem da rede, e o que o sistema produziu a mais durante o dia vira crédito na conta de luz para compensar.</p>
+            </div>
+          </li>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-5" id="pergunta-5">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">Dá para acompanhar a produção?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-5" role="region" aria-labelledby="pergunta-5" hidden>
+              <p>Dá. O sistema tem monitoramento, e você acompanha pelo celular quanto os painéis estão gerando.</p>
+            </div>
+          </li>
+          <li class="cartao pergunta" data-entra="suave">
+            <h3 class="pergunta__h"><button class="pergunta__botao" type="button" aria-expanded="false" aria-controls="resposta-6" id="pergunta-6">
+              <span class="pergunta__bola" aria-hidden="true">?</span>
+              <span class="pergunta__texto">Onde a Kusma atende?</span>
+              <span class="pergunta__mais" aria-hidden="true"></span>
+            </button></h3>
+            <div class="pergunta__resposta" id="resposta-6" role="region" aria-labelledby="pergunta-6" hidden>
+              <p>A Kusma é de Toledo, no Paraná. Para saber se atende a sua cidade ou a sua região, chama no WhatsApp ou manda mensagem no Instagram, <a href="https://www.instagram.com/kusma.solar/" target="_blank" rel="noopener">@kusma.solar</a>.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+    <!-- rodapé: laranja, os links, quatro cartões (a cidade, o zap, a vida útil dos painéis e o Instagram, com o mascote)
+       e a marca gigante de margem a margem. As duas metades ("kus" e "ma") chegam das bordas presas à rolagem e, quando
+       se encontram, o sol nasce no canto do último a (motion/rodape.js).
+       Só entra aqui o que a Kusma confirmou: cidade, WhatsApp e Instagram. Sem endereço, e-mail ou horário. -->
+  <footer class="rodape" data-nav="marca" data-rodape>
+    <div class="rodape__miolo">
+      <div class="rodape__topo">
+        <div class="rodape__info">
+          <p>© 2026 Kusma Energia Solar. Todos os direitos reservados.<br>Toledo, PR · Fala com a gente: <a class="rodape__email" href="https://wa.me/5545999828690" target="_blank" rel="noopener">45 99982-8690</a></p>
+          <p class="rodape__lema">Transformando luz solar em energia.<br>Qualidade e preço justo.</p>
+        </div>
+        <nav class="rodape__nav" aria-label="Rodapé">
+          <ul class="rodape__links">
+            <li><a href="#servicos"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Benefícios</a></li>
+            <li><a href="#consertos"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Como funciona</a></li>
+            <li><a href="#precos"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>O sistema</a></li>
+            <li><a href="#avaliacoes"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Mitos</a></li>
+            <li><a href="#duvidas"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Dúvidas</a></li>
+          </ul>
+          <ul class="rodape__links">
+            <li><a href="#orcamento"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Orçamento</a></li>
+            <li><a href="https://wa.me/5545999828690" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/kusma.solar/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-seta"/></svg>Instagram</a></li>
+          </ul>
+        </nav>
+        <a class="rodape__subir" href="#topo">
+          <span class="rodape__bola" aria-hidden="true"><svg class="icone"><use href="#i-sobe"/></svg></span>
+          Voltar ao topo
+        </a>
+      </div>
+
+      <ul class="rodape__cartoes">
+        <li class="rodape__cartao rodape__cartao--escuro">
+          <p class="rodape__numero rodape__numero--hora">Toledo, PR</p>
+          <p class="rodape__texto">É daqui que a Kusma atende. Chama para saber da sua região</p>
+        </li>
+        <li class="rodape__cartao rodape__cartao--claro">
+          <p class="rodape__numero">No <span class="cor">zap</span></p>
+          <p class="rodape__texto"><a class="rodape__fone" href="https://wa.me/5545999828690" target="_blank" rel="noopener">45 99982-8690</a>, orçamento sem compromisso</p>
+          <ul class="rodape__pagamento" aria-label="Atalhos"><li><a href="#orcamento">Orçamento</a></li><li><a href="#duvidas">Dúvidas</a></li><li><a href="https://wa.me/5545999828690" target="_blank" rel="noopener">Fale conosco</a></li></ul>
+        </li>
+        <li class="rodape__cartao rodape__cartao--escuro rodape__cartao--fitas">
+          <p class="rodape__numero rodape__numero--meio">25 anos<span class="cor">+</span></p>
+          <p class="rodape__texto rodape__texto--meio">de vida útil dos painéis</p>
+          <span class="rodape__fita rodape__fita--a" aria-hidden="true"><span>energia solar ☀ energia solar ☀ energia solar ☀ energia solar ☀ energia solar ☀</span></span>
+          <span class="rodape__fita rodape__fita--b" aria-hidden="true"><span>energia solar ☀ energia solar ☀ energia solar ☀ energia solar ☀ energia solar ☀</span></span>
+        </li>
+        <li class="rodape__cartao rodape__cartao--claro">
+          <p class="rodape__numero">Oi<span class="cor">!</span></p>
+          <p class="rodape__texto rodape__texto--estreito">Segue a Kusma: <a class="rodape__fone" href="https://www.instagram.com/kusma.solar/" target="_blank" rel="noopener">@kusma.solar</a></p>
+          <figure class="mascote rodape__mascote" data-mascote-rodape aria-hidden="true">
+            <div class="mascote__corpo">
+              <img src="./media/mascote-frente-520.webp" width="900" height="1178" alt="" loading="lazy">
+              <div class="rosto" data-rosto aria-hidden="true"></div>
+            </div>
+          </figure>
+        </li>
+      </ul>
+    </div>
+    <p class="rodape__logo" data-logo><span class="so-leitor">Kusma</span>
+      <span class="rodape__metade" data-metade="e" aria-hidden="true">kus</span><span class="rodape__metade" data-metade="d" aria-hidden="true">m<span class="rodape__a">a<svg class="rodape__sol" viewBox="0 0 40 40" data-sol><circle cx="20" cy="20" r="9" fill="currentColor"/><path d="M20 3v4.5M20 32.5V37M3 20h4.5M32.5 20H37M8 8l3.2 3.2M28.8 28.8 32 32M8 32l3.2-3.2M28.8 11.2 32 8" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg></span></span>
+    </p>
+  </footer>
+
+
+</body>
+</html>
