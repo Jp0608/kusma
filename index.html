@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kusma Energia Solar · Toledo, PR</title>
+  <meta name="description" content="Kusma Energia Solar, em Toledo, PR: instalação de energia solar com qualidade e preço justo. Peça seu orçamento sem compromisso pelo WhatsApp.">
+  <meta name="theme-color" content="#08193a">
+  <link rel="icon" href="/marca.svg" type="image/svg+xml">
+  <!-- primeira pintura: o fundo azul-marinho do hero e da abertura já no <head>, e a folha do site em <link> (segura a pintura
+       até chegar), nunca pelo JS. ?tema=lima|laranja|verde|rosa troca a cor da marca para comparar. A abertura só cobre a
+       página com o JS no ar (classe .js); se ele não subir em 4 s, a trava cai e a página aparece inteira. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      var temas = { azul: 1, lima: 1, laranja: 1, verde: 1, rosa: 1 };
+      var t = new URLSearchParams(location.search).get('tema');
+      d.setAttribute('data-tema', temas[t] ? t : 'azul');
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      setTimeout(function () { if (!window.__patchVivo) { d.classList.remove('js'); d.classList.add('assentou'); } }, 4000);
+    })();
+  </script>
+  <style>
+    html { background: #08193a; color: #e9f0ff; }
+    body { margin: 0; }
+    html:not(.assentou) *, html:not(.assentou) *::before, html:not(.assentou) *::after { transition: none !important; }
+    .carregando { display: none; }
+    .js .carregando { display: grid; position: fixed; inset: 0; z-index: 300; place-items: center; background: #08193a; }
+  </style>
+  <link rel="stylesheet" href="/src/styles/site.css">
+</head>
+<body>
+  <a class="pular" href="#numeros">Pular para o conteúdo</a>
+
+  <!-- @secao icones -->
+
+  <!-- @secao carregando -->
+
+  <!-- @secao topo -->
+
+  <main>
+    <!-- @secao hero -->
+
+    <!-- @secao numeros -->
+
+    <!-- @secao bancada -->
+
+    <!-- @secao servicos -->
+
+    <!-- @secao consertos -->
+
+    <!-- @secao precos -->
+
+    <!-- @secao avaliacoes -->
+
+    <!-- @secao orcamento -->
+
+    <!-- @secao duvidas -->
+  </main>
+
+  <!-- @secao rodape -->
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

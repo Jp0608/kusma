@@ -1,0 +1,65 @@
+/* ---------- preços: quatro cartões escuros e a faixa azul de chamada ---------- */
+.precos { background: var(--preto); }
+.precos .titulo-2 { color: var(--branco); }
+
+.planos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(20 * var(--su)); margin-top: calc(52 * var(--su)); }
+.plano { display: flex; flex-direction: column; gap: 12px; padding: 24px 22px 24px; }
+/* o selo: a estrela branca de doze pontas com o ícone azul no meio */
+.plano__selo { position: relative; display: grid; place-items: center; width: 66px; height: 66px; margin-bottom: 10px; }
+.plano__estrela { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--branco); }
+.plano__selo .icone { position: relative; width: 28px; height: 28px; color: var(--marca); stroke-width: 2.2; }
+.plano__nome { font: 600 21px/1.25 var(--sans); color: var(--branco); }
+.plano__texto { font-size: 16px; line-height: 1.45; color: var(--apoio); }
+.plano__lista { display: grid; gap: 8px; margin-top: 4px; }
+.plano__lista li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.4; color: var(--texto); }
+.plano__lista li::before { content: ''; position: absolute; left: 2px; top: 0.6em; width: 5px; height: 5px; border-radius: 50%; background: var(--marca); }
+.plano__preco {
+  display: grid; gap: 4px; margin-top: auto; padding-top: 18px; border-top: 1px dashed var(--fio);
+  font: 900 calc(42 * var(--su))/1 var(--display); font-stretch: var(--largo); letter-spacing: -0.01em; color: var(--branco);
+}
+.plano__preco span { font: 500 13px/1 var(--sans); letter-spacing: 0.02em; color: var(--apoio); }
+.plano__lista { margin-bottom: 18px; }
+
+/* a chamada: faixa azul, o título em duas linhas, o texto e o botão, e o Patch saindo pela borda de cima */
+.chamada {
+  position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) calc(200 * var(--su)); align-items: center;
+  gap: calc(40 * var(--su)); margin-top: calc(40 * var(--su)); padding: calc(34 * var(--su)) calc(36 * var(--su));
+  border-radius: var(--raio); background: var(--marca); color: var(--marca-texto);
+}
+.chamada__titulo {
+  font: 900 calc(34 * var(--su))/1.06 var(--display); font-stretch: var(--largo); text-transform: uppercase; letter-spacing: -0.005em;
+}
+.chamada__titulo span { color: var(--preto); }
+.chamada__corpo { display: grid; justify-items: start; gap: 20px; }
+/* na faixa azul, o hover do botão branco não pode virar azul (sumiria): vira preto; o foco, em branco */
+@media (hover: hover) { html:not(.rolando) .chamada .botao--cheio:hover { background: var(--preto); color: var(--branco); } }
+.chamada .botao:focus-visible { outline-color: var(--branco); }
+.chamada__corpo p { max-width: 26em; font-size: 18px; line-height: 1.45; }
+/* o Patch mora numa caixa que só corta embaixo: passa da borda de cima da faixa */
+.chamada__patch { position: absolute; right: calc(36 * var(--su)); bottom: 0; width: calc(200 * var(--su)); height: 150%; clip-path: inset(-40% -40% 0 -40%); pointer-events: none; }
+.chamada__mascote { left: 0; bottom: -14%; width: 100%; aspect-ratio: var(--mascote-pulo); }
+
+@media (max-width: 1100px) {
+  .planos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .chamada { grid-template-columns: 1fr; padding: 28px 24px 0; gap: 18px; }
+  .chamada__titulo { font-size: min(30px, calc((100vw - 88px) / 9.6)); }
+  .chamada__patch { position: relative; right: auto; justify-self: end; width: 170px; height: 150px; margin: -40px 4px 0 0; }
+  .chamada__mascote { bottom: -55%; }
+}
+@media (max-width: 760px) {
+  /* no celular os quatro planos andam num trilho de lado, com o próximo aparecendo na borda; sem scroll-snap, que às
+     vezes prende o gesto de rolar a página que começa em cima do trilho */
+  .planos {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: 12px;
+    margin: 32px calc(-1 * var(--margem)) 0; padding: 0 var(--margem);
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .planos::-webkit-scrollbar { display: none; }
+  .plano { padding: 20px; }
+  .plano__selo { width: 56px; height: 56px; }
+  .plano__preco { font-size: 34px; }
+  .chamada__corpo p { font-size: 16px; }
+  .chamada__botao { width: 100%; }
+}

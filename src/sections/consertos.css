@@ -1,0 +1,174 @@
+/* ---------- consertos da semana: filtro e cartões presos que se empilham ---------- */
+.consertos { background: var(--preto); }
+.consertos .titulo-2 { color: var(--branco); }
+
+/* o filtro: pílulas de contorno no escuro; a marcada fica azul */
+.filtro { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: calc(44 * var(--su)) auto 0; max-width: 960px; }
+.filtro__pilula {
+  display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 24px 0 19px; border-radius: 100px;
+  border: 1px solid color-mix(in srgb, var(--branco) 30%, transparent); color: var(--branco);
+  font: 500 16px/1 var(--sans); white-space: nowrap;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), color 0.35s var(--ease), transform 0.3s var(--mola);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  html:not(.rolando) .filtro__pilula:not(.is-ativa):hover { background: color-mix(in srgb, var(--branco) 10%, transparent); border-color: color-mix(in srgb, var(--branco) 60%, transparent); }
+}
+.filtro__pilula.is-ativa { background: var(--marca); border-color: var(--marca); color: var(--marca-texto); }
+.filtro__pilula:active { transform: scale(0.97); }
+
+/* a pilha: cada cartão preso um pouco abaixo do anterior; o de trás encolhe e escurece (motion/consertos.js) */
+.casos { display: grid; gap: calc(28 * var(--su)); margin-top: calc(48 * var(--su)); }
+.caso { --i: 0; position: sticky; top: calc(var(--topo-alto) + 24px + var(--i) * 16px); }
+.caso:nth-child(2) { --i: 1; } .caso:nth-child(3) { --i: 2; } .caso:nth-child(4) { --i: 3; }
+.caso__cartao {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); align-items: center;
+  gap: calc(40 * var(--su)); padding: calc(18 * var(--su)) calc(18 * var(--su)) calc(18 * var(--su)) calc(38 * var(--su));
+  border-radius: var(--raio); background: linear-gradient(284deg, var(--cartao), var(--cartao-fim)); border: 1px solid var(--fio);
+  transform-origin: 50% 0;
+}
+/* a sombra do cartão de trás: uma camada preta que acende (opacidade, nunca filtro) */
+.caso__cartao::after {
+  content: ''; position: absolute; inset: -1px; border-radius: inherit; background: #000; opacity: var(--escuro, 0);
+  pointer-events: none; z-index: 3;
+}
+.caso__texto { display: grid; justify-items: start; gap: 14px; padding: 10px 0; }
+.caso__aparelho { font: 600 14px/1 var(--sans); letter-spacing: 0.02em; color: var(--marca); }
+.caso__titulo { font: 900 calc(40 * var(--su))/1 var(--display); font-stretch: var(--largo); text-transform: uppercase; color: var(--branco); }
+.caso__resumo { max-width: 30em; font-size: 17px; line-height: 1.5; color: var(--texto); }
+.caso__dados { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.caso__dados li {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px 0 11px; border-radius: 100px;
+  border: 1px solid var(--fio); background: #0b0b0f; font: 500 14px/1 var(--sans); color: var(--texto);
+}
+.caso__dados .icone { width: 17px; height: 17px; color: var(--marca); }
+.caso__botao { margin-top: 10px; }
+
+/* a foto: 3 × 2, canto arredondado; os ladrilhos ficam por cima da imagem de base */
+.caso__foto { position: relative; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; background: #000; isolation: isolate; }
+.caso__img { width: 100%; height: 100%; object-fit: cover; }
+/* os ladrilhos só existem durante a virada (motion/consertos.js): parados, deixariam as juntas à vista */
+.ladrilhos { position: absolute; inset: 0; z-index: 1; display: none; }
+.ladrilhos.is-virando { display: block; }
+.ladrilho { position: absolute; left: 0; top: 0; background-repeat: no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; will-change: transform; }
+.ladrilho::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--s, 0); }
+
+/* ---------- a camada viva: por cima do segundo lado de cada foto, parada, algo se mexe (só transformação e opacidade) ----------
+   Só aparece com o lado dela à mostra e fora da virada (.is-vivo, motion/consertos.js) e só anda com a foto na tela
+   (.is-vista). Os lugares são frações da imagem: os pontos que o fonte/render/casa.mjs imprime ao renderizar. */
+.caso__vivo { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 0.4s var(--ease), visibility 0s 0.4s; }
+.caso__foto.is-vivo .caso__vivo { opacity: 1; visibility: visible; transition-delay: 0s; }
+.caso__foto:not(.is-vivo.is-vista) .caso__vivo * { animation-play-state: paused; }
+
+/* o painel: um brilho que atravessa o vidro, recortado no desenho dos dez painéis */
+.vivo-painel { clip-path: polygon(37.22% 32.78%, 56.95% 37.47%, 51.27% 54.66%, 31.29% 48.27%); }
+.vivo-painel i {
+  position: absolute; left: 22%; top: 24%; width: 9%; height: 40%; opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.62), transparent);
+  animation: vivo-varre 4.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes vivo-varre {
+  0% { transform: translate3d(0, 0, 0) skewX(-19deg); opacity: 0; }
+  8% { opacity: 1; }
+  40% { transform: translate3d(440%, 0, 0) skewX(-19deg); opacity: 1; }
+  46%, 100% { transform: translate3d(440%, 0, 0) skewX(-19deg); opacity: 0; }
+}
+
+/* os créditos: as moedas saem da moeda do "+" (78,46% × 26,48% da imagem) e caem no topo das pilhas (a alta em
+   76,39% × 55,55%; a baixa em 78,4% × 68,23%); a moeda tem 7,7% da largura. Cada moeda mora numa caixa da altura da
+   queda: a caixa desce 100% de si mesma e a moeda, presa no alto dela, chega à pilha. */
+.vivo-credito { --ciclo: 2.7s; }
+.vivo-credito__cai {
+  position: absolute; left: 74.61%; top: 26.48%; width: 7.7%; height: 29.07%; --dx: -27%;
+  opacity: 0; animation: moeda-cai var(--ciclo) linear infinite;
+}
+.vivo-credito__cai--b { height: 41.75%; --dx: -1%; animation-delay: calc(var(--ciclo) / 3); }
+.vivo-credito__cai--c { animation-delay: calc(var(--ciclo) * 2 / 3); }
+.vivo-credito .moeda { position: absolute; left: 0; top: 0; width: 100%; height: auto; margin-top: -50%; animation: moeda-gira var(--ciclo) linear infinite; animation-delay: inherit; }
+@keyframes moeda-cai {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.42); }
+  9% { opacity: 1; }
+  58% { transform: translate3d(var(--dx), 100%, 0); opacity: 1; }
+  64%, 100% { transform: translate3d(var(--dx), 100%, 0); opacity: 0; }
+}
+@keyframes moeda-gira {
+  0% { transform: rotateX(0deg) scale(0.72); animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.5); }
+  58%, 100% { transform: rotateX(77deg) scale(1); }
+}
+/* o clarão no topo da pilha quando a moeda chega */
+.vivo-credito__brilho {
+  position: absolute; left: 76.39%; top: 55.55%; width: 9.6%; aspect-ratio: 1 / 0.36; margin: -1.73% 0 0 -4.8%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 236 160 / 0.5) 55%, transparent);
+  opacity: 0; animation: moeda-brilha var(--ciclo) linear infinite;
+}
+.vivo-credito__brilho--b { left: 78.4%; top: 68.23%; animation-delay: calc(var(--ciclo) / 3); }
+.vivo-credito__brilho--c { animation-delay: calc(var(--ciclo) * 2 / 3); }
+@keyframes moeda-brilha {
+  0%, 55% { opacity: 0; transform: scale(0.5); }
+  61% { opacity: 1; transform: scale(1); }
+  76%, 100% { opacity: 0; transform: scale(1.35); }
+}
+/* o "+" que sobe de cada moeda que chega */
+.vivo-credito__mais {
+  position: absolute; left: 76.39%; top: 55.55%; width: 4.4%; margin: -2.2% 0 0 -2.2%; color: #fff6d0;
+  opacity: 0; animation: mais-sobe var(--ciclo) linear infinite;
+}
+.vivo-credito__mais svg { width: 100%; height: auto; }
+.vivo-credito__mais--b { left: 78.4%; top: 68.23%; animation-delay: calc(var(--ciclo) / 3); }
+.vivo-credito__mais--c { animation-delay: calc(var(--ciclo) * 2 / 3); }
+@keyframes mais-sobe {
+  0%, 57% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
+  66% { opacity: 1; transform: translate3d(0, -130%, 0) scale(1.15); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  84% { opacity: 1; }
+  96%, 100% { opacity: 0; transform: translate3d(0, -290%, 0) scale(0.95); }
+}
+/* o selo verde do crédito na conta pulsa */
+.vivo-credito__anel {
+  position: absolute; left: 62.49%; top: 56.73%; width: 7.4%; aspect-ratio: 1; margin: -3.7% 0 0 -3.7%; border-radius: 50%;
+  border: 2px solid #7df0ae; opacity: 0; animation: selo-pulsa var(--ciclo) cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+@keyframes selo-pulsa { 0% { opacity: 0.85; transform: scale(0.95); } 70%, 100% { opacity: 0; transform: scale(1.9); } }
+
+/* a noite: as estrelas piscam, cada uma no seu tempo */
+.vivo-noite i { position: absolute; width: 0.85%; min-width: 3px; aspect-ratio: 1; border-radius: 50%; background: #fff4d6; animation: vivo-pisca var(--t, 2.4s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes vivo-pisca { from { opacity: 0.12; transform: scale(0.6); } to { opacity: 1; transform: scale(1.25); } }
+
+/* a chuva: riscos que caem inclinados, por cima das gotas paradas da imagem */
+.vivo-chuva i {
+  position: absolute; top: -13%; width: 0.55%; min-width: 2px; height: 11%; border-radius: 99px; rotate: 11deg;
+  background: linear-gradient(180deg, rgb(190 226 255 / 0), rgb(190 226 255 / 0.9));
+  animation: vivo-chove var(--t, 1s) linear var(--d, 0s) infinite;
+}
+@keyframes vivo-chove { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, 1160%, 0); } }
+
+/* antes / depois: o botão duplo no canto de baixo da foto */
+.caso__troca {
+  position: absolute; left: 12px; bottom: 12px; z-index: 2; display: flex; padding: 4px; border-radius: 100px;
+  background: rgba(5, 5, 7, 0.78); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.caso__troca button {
+  height: 34px; padding: 0 15px; border-radius: 100px; font: 600 13px/1 var(--sans); color: var(--branco);
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--mola);
+}
+.caso__troca button[aria-pressed='true'] { background: var(--branco); color: var(--preto); }
+@media (hover: hover) { html:not(.rolando) .caso__troca button[aria-pressed='false']:hover { background: rgba(255, 255, 255, 0.14); } }
+.caso__troca button:focus-visible { outline-color: var(--branco); outline-offset: 2px; }
+.caso__troca button:active { transform: scale(0.94); }
+/* no toque, alvo de 40 px */
+@media (pointer: coarse) { .caso__troca button { height: 40px; padding: 0 16px; } }
+
+@media (max-width: 900px) {
+  .caso__cartao { grid-template-columns: 1fr; gap: 18px; padding: 12px 12px 20px; }
+  .caso__foto { order: -1; }
+  .caso__texto { padding: 0 8px; gap: 11px; }
+}
+@media (max-width: 760px) {
+  .filtro { gap: 8px; margin-top: 28px; }
+  .filtro__pilula { height: 44px; padding: 0 16px 0 13px; font-size: 15px; gap: 7px; }
+  .casos { gap: 16px; margin-top: 32px; }
+  .caso { top: calc(var(--topo-alto) + 12px + var(--i) * 10px); }
+  .caso__titulo { font-size: 28px; }
+  .caso__resumo { font-size: 15px; }
+  .caso__dados li { height: 32px; font-size: 13px; }
+  .caso__botao { margin-top: 4px; }
+}

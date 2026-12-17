@@ -1,0 +1,50 @@
+/* Cores em papéis: trocar a paleta é trocar só estes valores (ou abrir com ?tema=, ver o index.html).
+   Kusma: o azul-marinho das artes dela no lugar do preto (o papel continua se chamando --preto), o laranja do sol
+   como cor da marca e o azul do logo (o do mascote) como terceiro tom; o branco é o quarto papel. */
+:root {
+  --preto: #08193a;           /* o azul-marinho: fundo das seções escuras (o hero) */
+  --cartao: #050f26;          /* cartões no escuro: começo do degradê */
+  --cartao-fim: #17366f;      /* cartões no escuro: fim do degradê */
+  --fio: #2c4783;             /* borda de 1 px dos cartões e das pílulas no escuro */
+  --branco: #ffffff;
+  --texto: #e9f0ff;           /* texto corrido sobre o escuro */
+  --apoio: #a3b5d8;           /* texto de apoio sobre o escuro */
+  --marca: #f47a0a;           /* o laranja da Kusma: seções de cor e o destaque dos títulos */
+  --marca-funda: #1170f2;     /* cartões sobre a marca: o azul do logo e do mascote */
+  --marca-fio: #ffa651;       /* borda dos cartões sobre a marca */
+  --marca-texto: #ffffff;     /* texto sobre a marca */
+  --marca-apoio: #fff1e2;     /* texto de apoio sobre a marca */
+  --tela-luz: #eefbff;        /* a cara na tela do mascote e no cursor */
+  --tela-halo: #59d4fe;       /* o halo da cara */
+  --mascote: #1170f2;         /* o azul do corpo do mascote, para os desenhos chapados dele (cursor) */
+  --sol: #ffc21a;             /* o sol do logo sobre o azul-marinho */
+
+  --display: 'Anybody Variable', 'Arial Black', sans-serif;
+  --sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --largo: 125%;              /* a largura da Anybody nos títulos (o eixo vai de 50 a 150) */
+
+  /* escala de site: 1 px de design até 1280 de largura, encolhe abaixo, nunca cresce */
+  --su: min(1px, 100vw / 1280);
+  --margem: clamp(20px, 3.4vw, 56px);
+  --topo-alto: 96px;          /* a nav fixa (a fita passa do fio de baixo dela) */
+  --folga: calc(140 * var(--su));
+  --largura: 1280px;
+  --h2: calc(60 * var(--su));
+  --corpo: 17px;
+  --raio: 25px;               /* cartões */
+  --raio-p: 14px;             /* peças pequenas (ícones, campos) */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-sai: cubic-bezier(0.4, 0, 1, 1);
+  --mola: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 760px) {
+  /* título de seção em 2 linhas no celular: a linha mais larga das seções tem até 10,4 em */
+  :root { --h2: min(38px, calc((100vw - 40px) / 10.5)); --corpo: 16px; --folga: 96px; --raio: 22px; --topo-alto: 64px; }
+}
+
+/* ---------- temas para comparar (?tema=) ---------- */
+[data-tema='lima'] { --marca: #c7f432; --marca-funda: #b3e01c; --marca-fio: #d6ff5d; --marca-texto: #050506; --marca-apoio: #2b3a06; }
+[data-tema='laranja'] { --marca: #ff5b1f; --marca-funda: #ea4b10; --marca-fio: #ff7b49; --marca-texto: #ffffff; --marca-apoio: #ffe1d2; }
+[data-tema='verde'] { --marca: #00b96b; --marca-funda: #01a25e; --marca-fio: #2fd08b; --marca-texto: #ffffff; --marca-apoio: #d2f7e6; }
+[data-tema='rosa'] { --marca: #ff3c8b; --marca-funda: #eb2b79; --marca-fio: #ff6ba7; --marca-texto: #ffffff; --marca-apoio: #ffe0ed; }

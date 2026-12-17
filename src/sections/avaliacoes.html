@@ -1,0 +1,79 @@
+    <!-- mito ou verdade (a seção ainda se chama "avaliacoes" no código): um baralho de cartões escuros inclinados, um
+         para cada dúvida que a Kusma responde nos posts dela. Arrasta o de cima para o lado (ou usa as setas do teclado,
+         ou os pontos) e ele vai para o fundo; o ponto ativo é a carinha do mascote (motion/avaliacoes.js).
+         Não são avaliações de clientes: quando a Kusma mandar depoimentos reais, eles entram aqui no mesmo formato. -->
+    <section class="avaliacoes secao" id="avaliacoes" aria-labelledby="avaliacoes-titulo" data-nav="marca">
+      <div class="miolo">
+        <h2 class="titulo-2 avaliacoes__titulo" id="avaliacoes-titulo" data-entra>
+          <span class="linha"><span>Mito</span></span>
+          <span class="linha"><span class="avaliacoes__cor">ou verdade?</span></span>
+        </h2>
+
+        <div class="baralho" data-baralho data-entra="suave" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Mitos e verdades sobre energia solar. Use as setas para trocar.">
+          <article class="depo" aria-roledescription="slide" aria-label="1 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">01</span>
+              <div class="depo__quem"><p class="depo__nome">O sistema faz barulho?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--mito">Mito</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">O painel trabalha <span>em silêncio.</span></p>
+              <p class="depo__texto">Painel solar não tem peça que se mexe. Só o inversor faz um zumbido baixinho enquanto gera, e ele fica num canto da parede.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="2 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">02</span>
+              <div class="depo__quem"><p class="depo__nome">Choveu, e agora?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--calma">Calma</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">Gera menos, <span>mas gera.</span></p>
+              <p class="depo__texto">O painel funciona com a claridade, não só com sol forte. Em dia nublado a produção cai, e no balanço do mês os dias de sol compensam.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="3 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">03</span>
+              <div class="depo__quem"><p class="depo__nome">Dá para monitorar a produção?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--verdade">Verdade</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">A produção aparece <span>no celular.</span></p>
+              <p class="depo__texto">O inversor manda os dados para um aplicativo. Você vê quanto o sistema gerou no dia e no mês, de onde estiver.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="4 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">04</span>
+              <div class="depo__quem"><p class="depo__nome">Quanto tempo dura um painel?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--verdade">Verdade</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">Painel é feito <span>para décadas.</span></p>
+              <p class="depo__texto">A vida útil passa de 25 anos. Para render bem esse tempo todo, o segredo é limpeza de vez em quando e uma revisão periódica.</p>
+            </div>
+          </article>
+          <article class="depo" aria-roledescription="slide" aria-label="5 de 5">
+            <header class="depo__topo">
+              <span class="depo__avatar" aria-hidden="true">05</span>
+              <div class="depo__quem"><p class="depo__nome">Energia solar ainda vale a pena?</p><p class="depo__aparelho">Das dúvidas que a Kusma responde no Instagram</p></div>
+              <p class="depo__selo depo__selo--depende">Depende</p>
+            </header>
+            <div class="depo__corpo">
+              <p class="depo__destaque">A conta se faz <span>caso a caso.</span></p>
+              <p class="depo__texto">Depende de quanto você gasta de luz e do seu telhado. Por isso o orçamento parte da sua conta: você vê os números antes de decidir.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="pontos" role="group" aria-label="Escolher a dúvida" data-pontos data-entra="suave">
+          <button type="button" class="ponto is-ativo" aria-label="Dúvida 1 de 5" aria-current="true"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 2 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 3 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 4 de 5"></button>
+          <button type="button" class="ponto" aria-label="Dúvida 5 de 5"></button>
+        </div>
+        <p class="so-leitor" aria-live="polite" data-baralho-aviso></p>
+      </div>
+    </section>

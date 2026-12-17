@@ -1,0 +1,80 @@
+/* ---------- avaliações: azul, o baralho de cartões pretos inclinados ---------- */
+.avaliacoes { overflow: clip; background: var(--marca); color: var(--marca-texto); }
+.avaliacoes__titulo { color: var(--marca-texto); }
+.avaliacoes__cor { color: var(--preto); }
+
+/* todos os cartões na mesma célula da grade: o baralho tem a altura do mais alto; a pose de cada um vem do JS */
+.baralho {
+  position: relative; display: grid; width: min(calc(780 * var(--su)), 100%); margin: calc(56 * var(--su)) auto 0;
+  touch-action: pan-y; border-radius: 26px;
+}
+.baralho:focus-visible { outline: 2px solid var(--branco); outline-offset: 10px; }
+.depo {
+  grid-area: 1 / 1; position: relative; display: flex; flex-direction: column;
+  border-radius: 24px; background: var(--cartao); color: var(--branco); user-select: none; -webkit-user-select: none;
+  transform-origin: 50% 60%;
+}
+/* os de trás levam um véu da cor da seção por cima (a cor do papel, como um cartão mais fundo) */
+.depo::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--marca); opacity: var(--fundo, 0);
+  pointer-events: none;
+}
+.depo > * { opacity: var(--tinta, 1); }
+.depo.is-topo { cursor: grab; }
+.depo.is-topo:active { cursor: grabbing; }
+.depo.is-arrastando { cursor: grabbing; }
+.depo__topo { display: flex; align-items: center; gap: 20px; padding: 26px 30px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+.depo__avatar {
+  display: grid; place-items: center; flex: none; width: 72px; height: 72px; border-radius: 50%;
+  background: var(--branco); color: var(--marca); font: 900 24px/1 var(--display); font-stretch: var(--largo);
+}
+.depo__quem { flex: 1; min-width: 0; }
+.depo__nome { font: 600 24px/1.2 var(--sans); }
+.depo__aparelho { margin-top: 4px; font-size: 15px; color: var(--apoio); }
+.depo__nota { flex: none; align-self: flex-start; margin-top: 6px; gap: 3px; }
+.depo__nota svg { width: 18px; height: 18px; }
+.depo__corpo { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: 30px; padding: 24px 30px 32px; }
+.depo__destaque { font: 500 24px/1.32 var(--sans); }
+.depo__destaque span { color: var(--marca); }
+.depo__texto { margin: 0; font-size: 16px; line-height: 1.55; color: var(--texto); }
+/* o veredito de cada dúvida: um selo no canto do cabeçalho */
+.depo__selo {
+  flex: none; align-self: flex-start; margin-top: 6px; padding: 8px 14px; border-radius: 100px;
+  background: var(--marca); color: var(--marca-texto); font: 800 13px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+}
+.depo__selo--verdade { background: var(--branco); color: var(--preto); }
+.depo__selo--calma, .depo__selo--depende { background: transparent; color: var(--branco); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--branco) 55%, transparent); }
+
+/* os pontos: bolinhas brancas; a ativa é a carinha do Patch */
+.pontos { display: flex; justify-content: center; align-items: center; gap: 2px; margin-top: calc(40 * var(--su)); }
+.ponto { display: grid; place-items: center; width: 30px; height: 40px; -webkit-tap-highlight-color: transparent; }
+.ponto::before {
+  content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--branco); opacity: 0.45;
+  transition: opacity 0.3s var(--ease), width 0.3s var(--ease), height 0.3s var(--ease), border-radius 0.3s var(--ease), transform 0.3s var(--mola);
+}
+@media (hover: hover) { html:not(.rolando) .ponto:not(.is-ativo):hover::before { opacity: 0.85; } }
+.ponto.is-ativo::before {
+  width: 22px; height: 31px; border-radius: 7px; opacity: 1;
+  background:
+    radial-gradient(circle at 34% 40%, var(--marca) 0 2.4px, transparent 2.9px),
+    radial-gradient(circle at 66% 40%, var(--marca) 0 2.4px, transparent 2.9px),
+    radial-gradient(ellipse 30% 12% at 50% 62%, var(--marca) 0 98%, transparent 100%),
+    var(--branco);
+}
+.ponto:focus-visible { outline-color: var(--branco); outline-offset: 0; }
+.ponto:active::before { transform: scale(0.8); }
+@media (pointer: coarse) { .ponto { width: 40px; } }
+
+@media (max-width: 760px) {
+  /* no celular o baralho ocupa a largura (a escala de site o deixaria com 237 px), com folga para as cartas de trás */
+  .baralho { width: calc(100% - 28px); margin-top: 36px; }
+  .depo__topo { gap: 14px; padding: 20px 20px 18px; flex-wrap: wrap; }
+  .depo__avatar { width: 52px; height: 52px; font-size: 18px; }
+  .depo__nome { font-size: 19px; }
+  .depo__aparelho { font-size: 14px; }
+  .depo__nota { order: 3; width: 100%; margin-top: 0; }
+  .depo__selo { margin-top: 0; padding: 7px 11px; font-size: 12px; }
+  .depo__corpo { grid-template-columns: 1fr; gap: 14px; padding: 18px 20px 24px; }
+  .depo__destaque { font-size: 20px; }
+  .depo__texto { font-size: 15px; }
+}

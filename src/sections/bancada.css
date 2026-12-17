@@ -1,0 +1,33 @@
+/* ---------- bancada: o título com adesivos e três cartões brancos com a caixa marcada ---------- */
+.bancada { background: var(--preto); }
+.bancada .titulo-2 { color: var(--branco); }
+
+/* os adesivos ficam soltos em volta do título, fora das máscaras das linhas; pipocam quando o título entra */
+.bancada__cabeca { position: relative; width: fit-content; margin: 0 auto; }
+.bancada__adesivo { width: auto; animation: flutua 5s ease-in-out infinite; }
+.bancada__adesivo--e { left: -18%; top: 40%; height: calc(96 * var(--su)); rotate: -14deg; }
+.bancada__adesivo--d { right: -24%; top: 14%; width: calc(104 * var(--su)); height: auto; rotate: 11deg; animation-delay: -2.2s; }
+/* escondido no transform (o GSAP anima o mesmo transform); o giro e a flutuação são propriedades à parte */
+.js .bancada__adesivo { transform: scale(0); }
+
+.checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(22 * var(--su)); margin-top: calc(52 * var(--su)); }
+.check {
+  display: flex; align-items: center; gap: 18px; min-height: 92px; padding: 15px 22px 15px 15px;
+  border-radius: 18px; background: var(--branco); color: var(--preto);
+}
+.check__caixa { display: grid; place-items: center; flex: none; width: 60px; height: 60px; border-radius: 12px; background: var(--preto); color: var(--branco); }
+.check__caixa svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.check p { font: 500 18px/1.35 var(--sans); }
+
+@media (max-width: 960px) {
+  .checks { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; gap: 12px; }
+}
+@media (max-width: 760px) {
+  /* o título tem só duas linhas curtas: a bateria no pé da segunda, à esquerda; o curativo acima do fim da primeira */
+  .bancada__adesivo--e { left: -20%; top: 56%; height: 56px; }
+  .bancada__adesivo--d { right: -13%; top: -40%; width: 56px; }
+  .checks { margin-top: 32px; }
+  .check { min-height: 80px; gap: 14px; }
+  .check__caixa { width: 52px; height: 52px; }
+  .check p { font-size: 16px; }
+}

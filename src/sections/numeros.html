@@ -1,0 +1,66 @@
+    <!-- números: a abertura fica presa enquanto o hero vira o cartão do mascote (o lugar dele é o .numeros__cartao, vazio:
+         o cartão de verdade é a cena do hero, motion/passagem.js), e o título (o slogan do logo da Kusma) sobe do pé da
+         tela colado na borda de baixo do cartão. Depois, cartões escuros e brancos em duas fileiras desencontradas, e o
+         mascote de frente espia do cartão branco do orçamento, com a cara viva (motion/rosto.js).
+         Nada aqui é número da empresa que ela não tenha publicado: os 25 anos vêm de um post da própria Kusma. -->
+    <section class="numeros secao" id="numeros" aria-labelledby="numeros-titulo" data-nav="marca">
+      <div class="numeros__trilho" data-numeros-trilho>
+        <div class="numeros__palco">
+          <div class="numeros__cartao" data-numeros-cartao></div>
+          <h2 class="titulo-2 numeros__titulo" id="numeros-titulo" data-numeros-titulo>
+            <span class="linha"><span>Gerando economia</span></span>
+            <span class="linha"><span class="cor">para sua vida.</span></span>
+          </h2>
+        </div>
+      </div>
+      <div class="miolo">
+        <div class="bento">
+          <article class="bento__item bento__item--escuro bento__item--consertos" data-entra="suave">
+            <p class="bento__numero">25 anos<span class="cor">+</span></p>
+            <p class="bento__texto">de vida útil dos painéis. É energia do sol, por décadas, para tudo o que liga na tomada:</p>
+            <ul class="bento__modelos" aria-label="O que a energia solar abastece">
+              <li>Geladeira</li><li>Chuveiro</li><li>Ar-condicionado</li>
+              <li>Iluminação</li><li>Televisão</li><li>Lava-roupas</li>
+              <li>Computador</li><li>Freezer</li><li>Micro-ondas</li>
+              <li>Ventilador</li><li>Portão</li><li>Bomba d'água</li>
+              <li>Forno</li><li>Carregadores</li><li>Ferro de passar</li>
+            </ul>
+          </article>
+
+          <article class="bento__item bento__item--escuro bento__item--nota" data-entra="suave">
+            <p class="bento__numero">Zero</p>
+            <p class="bento__texto">barulho, fumaça ou combustível. O painel gera energia parado, em silêncio, só com a luz do sol</p>
+            <ul class="bento__zeros" aria-hidden="true">
+              <li><svg class="icone"><use href="#i-silencio"/></svg></li>
+              <li><svg class="icone"><use href="#i-campo"/></svg></li>
+              <li><svg class="icone"><use href="#i-sol"/></svg></li>
+            </ul>
+          </article>
+
+          <article class="bento__item bento__item--claro bento__item--garantia" data-entra="suave">
+            <p class="bento__numero">1 <span class="cor">foto</span></p>
+            <p class="bento__texto">da conta de luz no zap, e a Kusma monta o seu orçamento. Sem compromisso.</p>
+            <figure class="mascote bento__mascote" data-mascote-frente aria-hidden="true">
+              <div class="mascote__corpo">
+                <img src="/media/mascote-frente-520.webp" srcset="/media/mascote-frente-520.webp 520w, /media/mascote-frente.webp 900w" sizes="(max-width: 760px) 40vw, 180px" width="900" height="1178" alt="" loading="lazy">
+                <div class="rosto" data-rosto aria-hidden="true"></div>
+              </div>
+            </figure>
+          </article>
+
+          <article class="bento__item bento__item--claro bento__item--tempo" data-entra="suave">
+            <img class="bento__adesivo" src="/media/adesivo-sol.webp" alt="" width="360" height="360" loading="lazy">
+            <p class="bento__numero">24 <span class="cor">h</span></p>
+            <p class="bento__texto">De dia o painel gera. O que sobra vira crédito na conta de luz e cobre a noite</p>
+          </article>
+
+          <article class="bento__item bento__item--funda bento__item--time" data-entra="suave">
+            <p class="bento__numero">Toledo, PR</p>
+            <div class="bento__pe">
+              <p class="bento__texto">É daqui que a Kusma atende. As instalações e as dicas ficam no Instagram</p>
+              <a class="bento__insta" href="https://www.instagram.com/kusma.solar/" target="_blank" rel="noopener"><svg class="icone" aria-hidden="true"><use href="#i-insta"/></svg>@kusma.solar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
