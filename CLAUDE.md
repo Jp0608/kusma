@@ -30,7 +30,7 @@ O resto do texto é explicação que vale para qualquer sistema solar ligado à 
   | no código (`src/sections/`) | na página |
   |---|---|
   | `icones` | os ícones de traço, como `<symbol>` (`<use href="#i-...">`) |
-  | `carregando` | a abertura ("Energia do sol") |
+  | `carregando` | a abertura: o nome "kusma" com o sol, que esmaece antes do clarão |
   | `topo` | a nav, a fita "Chama no zap" e o menu de tela cheia |
   | `hero` | o começo da página (ver acima) |
   | `numeros` | o lugar do cartão, o título "Gerando economia para sua vida" e o bento (25 anos+, Zero, 1 foto, 24 h, Toledo) |
@@ -42,7 +42,7 @@ O resto do texto é explicação que vale para qualquer sistema solar ligado à 
   | `orcamento` | "Seu orçamento começa aqui": imóvel e faixa da conta, sem preço na tela |
   | `duvidas` | seis perguntas |
   | `rodape` | links, quatro cartões e o nome gigante |
-- **Módulos** (`src/motion/`, cada um explica o que faz no cabeçalho): `main.js` liga tudo; `carregando.js` (a abertura que acompanha o download de verdade), `abertura.js` (a entrada do hero), `passagem.js` (a cena do hero fecha até virar o cartão dos números), `rosto.js` (a cara do mascote; o desenho da cara mora nele) com `telas.js` (os cantos da tela de cada pose, escrito pelo `fonte/imagens.mjs`), `entradas.js` (texto por marco), `adesivos.js`, `servicos.js` (o mascote espiando, as pílulas e o evento `patch:defeito`, que leva o tipo de imóvel ao orçamento), `consertos.js` (o filtro, a pilha presa e os ladrilhos), `avaliacoes.js` (o baralho), `orcamento.js` (a mensagem do WhatsApp), `duvidas.js`, `rodape.js` (o nome que se junta e o sol que nasce no último a), `topo.js`, `cursor.js` (o mascote chapado, só com mouse), `smooth.js` e `guia.js` (o Lenis, só na roda do mouse, e o freio dele), `scrollbar.js`, `rolando.js`.
+- **Módulos** (`src/motion/`, cada um explica o que faz no cabeçalho): `main.js` liga tudo; `carregando.js` (a abertura que acompanha o download de verdade e o `adianta()`, que aquece as imagens do resto da página no tempo ocioso), `abertura.js` (a entrada do hero), `hud.js` (as quatro peças em volta da casa e o passo do passeio), `passagem.js` (a cena do hero fecha até virar o cartão dos números), `rosto.js` (a cara do mascote; o desenho da cara mora nele) com `telas.js` (os cantos da tela de cada pose, escrito pelo `fonte/imagens.mjs`), `entradas.js` (texto por marco), `adesivos.js`, `servicos.js` (o mascote espiando, as pílulas e o evento `patch:defeito`, que leva o tipo de imóvel ao orçamento), `consertos.js` (o filtro, a pilha presa e os ladrilhos), `avaliacoes.js` (o baralho), `orcamento.js` (a mensagem do WhatsApp), `duvidas.js`, `rodape.js` (o nome que se junta e o sol que nasce no último a), `topo.js`, `cursor.js` (o mascote chapado, só com mouse), `smooth.js` e `guia.js` (o Lenis, só na roda do mouse, e o freio dele), `scrollbar.js`, `rolando.js`.
 - **As medidas do mascote** moram em dois arquivos escritos pelo `npm run imagens`, nunca à mão: `src/styles/mascote.css` (a proporção de cada pose e a caixa da tela da pose `oi`, que a fita do topo usa) e `src/motion/telas.js`.
 
 ## Design system
@@ -64,8 +64,10 @@ O resto do texto é explicação que vale para qualquer sistema solar ligado à 
 - **Presos à rolagem só imagem e forma**: a cena do hero fechando até o cartão, o mascote espiando nos benefícios, a pilha de "Como funciona" e as metades do nome no rodapé. **Texto entra por marco**, nunca revelado pela rolagem.
 - **A passagem** (`passagem.js`): o palco do hero fica preso; depois de `--hero-texto` de rolagem, a cena (`.hero__cena`) fecha por `clip-path: inset()` em linha reta até o lugar do cartão (`.numeros__cartao`, invisível e medido) e o laranja aparece em volta. As três medidas (`--tela`, `--hero-texto`, `--passagem`) ficam no alto de `sections/hero.css`. Serve a qualquer peça: uma imagem de fundo transparente numa caixa, com a pose de repouso em `--repouso-*`.
 - **Os ladrilhos** (`consertos.js`) viram por marco, com duração fixa; parada, a foto é uma imagem só.
-- **A abertura** segura a página até o download real terminar (curva mínima de 2,1 s, teto de 15 s). Não troque por vídeo nem por contador.
-- **A rolagem**: Lenis só na roda do mouse, com freio; no toque, a nativa. Hover só com mouse, travado enquanto a página rola sob o cursor parado.
+- **A abertura** (`carregando.js`): o nome "kusma" entra letra a letra com o sol no último a, um fio acompanha o download de verdade (só das imagens do hero e do topo, das fontes e da casa em WebGL; curva mínima de 1,6 s, teto de 8 s), as letras esmaecem, o sol vai para o centro e um disco creme toma a tela; aí entra o hero. O resto das imagens carrega depois, sob demanda. Não troque por vídeo, por contador nem por uma frase.
+- **O passeio do hero** (`passagem.js` + `hud.js`): antes de a cena fechar, o palco fica preso por `--hero-texto` (170svh; 175svh no celular). O texto sobe, a casa vai para o centro e cresce até caber, e as quatro peças têm cada uma o seu marco (`MARCOS`), com a casa reagindo (o brilho varre os painéis, a luz muda de lado, as janelas esquentam). Acima de 1100 px as peças já entram na abertura e o marco só põe uma em destaque (`foco`); abaixo, elas nascem escondidas e aparecem uma a uma, duas acima e duas abaixo da casa (`revela`). Só depois de `SOLTA` começa o fechamento.
+- **A rolagem**: Lenis só na roda do mouse (`lerp` 0,11), com freio (`FOLGA` 0,7); no toque, a nativa. As âncoras viajam com duração proporcional à distância. Hover só com mouse, travado enquanto a página rola sob o cursor parado.
+- **60 quadros**: o que anda a cada quadro anda só por `transform` e `opacity` escritos direto no elemento. Nada de variável CSS trocada a cada quadro numa peça com muitos filhos, de `backdrop-filter`, de máscara ou `mix-blend-mode` em camada grande, de animação infinita em camada de tela cheia, nem de `offset-path`. O shader da casa faz quatro leituras de textura e baixa a resolução sozinho se os quadros atrasarem.
 - `prefers-reduced-motion`: sem Lenis, abertura sem animação, a passagem pulando da tela cheia para o cartão, os ladrilhos trocando sem virar, os marcos instantâneos, a faixa parada.
 
 ## Desempenho e celular
@@ -78,7 +80,7 @@ O resto do texto é explicação que vale para qualquer sistema solar ligado à 
 ## As imagens: de onde vêm
 Nenhuma imagem do site é foto da Kusma. Tudo foi feito para este site e pode ser trocado:
 - **O mascote e os adesivos** são modelos 3D feitos em código (`fonte/render/mascote.html`, Three.js) e renderizados no Chromium sem tela: `node fonte/render/mascote.mjs [pose…]` grava `fonte/originais/mascote-<pose>.png` e `-recorte.png` (e os adesivos do sol e do painel direto em `public/media/`). Depois, `npm run imagens`.
-- **As oito imagens de "Como funciona"** saem de `fonte/render/casa.html`: `node fonte/render/casa.mjs` grava `fonte/originais/conserto-{painel,credito,noite,chuva}-{antes,depois}.png`. Depois, `npm run imagens`.
+- **As oito imagens de "Como funciona"** são quatro cenas diferentes (a ilha inteira, a conta de luz com as moedas, o close ao anoitecer, o telhado visto de cima) e saem de `fonte/render/casa.html`; por cima do lado "depois" há uma camada viva em CSS (`.caso__vivo`: as moedas caindo, o brilho, as estrelas, a chuva), ligada só com a foto parada e à vista: `node fonte/render/casa.mjs` grava `fonte/originais/conserto-{painel,credito,noite,chuva}-{antes,depois}.png`. Depois, `npm run imagens`.
 - **`npm run imagens`** (`fonte/imagens.mjs`) transforma o que estiver em `fonte/originais/` nos WebP de `public/media/`, mede a tela do mascote e acerta `telas.js`, `mascote.css` e os `<img>` das seções. Os tipos de "Como funciona" estão em `CONSERTOS`, no começo do arquivo.
 - Os renders precisam do `three` (dependência de desenvolvimento) e de um Playwright com Chromium (`PLAYWRIGHT=/caminho`, se não achar sozinho). Detalhes em `fonte/LEIA.md`.
 - Fotos de instalações de verdade da Kusma entram melhor em "Como funciona" (antes e depois do telhado, 3 : 2): salvar como `fonte/originais/conserto-<tipo>-antes.jpg` e `-depois.jpg` e rodar `npm run imagens`.
@@ -98,7 +100,7 @@ Os caminhos são de `src/` salvo quando escrito.
 | Mito ou verdade | `sections/avaliacoes.html` (um ponto por cartão, com o `aria-label` "Dúvida n de N") |
 | Dúvidas | `sections/duvidas.html` (cada resposta tem um `id` ligado ao botão) |
 | Logo | "kusm" + o último a com o sol (`sections/topo.html`) e as metades "kus" + "ma" do rodapé (`sections/rodape.html`); o ícone da aba é `public/marca.svg` |
-| A frase da abertura | `sections/carregando.html`: duas partes (`data-dec`), cada uma com até ~8 letras |
+| O nome da abertura | `sections/carregando.html`: uma letra por `span`, o sol dentro do último a |
 | Cores | `styles/tokens.css` (e o azul-marinho no `index.html`) |
 
 ## Como checar

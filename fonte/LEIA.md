@@ -52,16 +52,19 @@ maior área escura e sem cor dentro do corpo), mede os quatro cantos e grava em 
    nos benefícios (espiando das bordas), na faixa "Quanto dá na sua conta?", no orçamento (sorri com o imóvel e a
    conta marcados), no rodapé e na fita "Chama no zap" do topo (passe o mouse: ele sobe sorrindo).
 6. **Os desenhos chapados do mascote** não saem do script, são SVG simples feitos à mão: o cursor
-   (`src/motion/cursor.js` e `src/styles/cursor.css`), os dois selos da abertura (`src/sections/carregando.html`) e o
-   ícone da aba (`public/marca.svg`). Mudou o mascote, refaça os três.
+   (`src/motion/cursor.js` e `src/styles/cursor.css`) e o ícone da aba (`public/marca.svg`). Mudou o mascote, refaça os
+   dois. (A abertura não usa mais o mascote: é o nome "kusma" com o sol, em `src/sections/carregando.html`.)
 
 A pose `oi` é espelhada pelo `imagens.mjs` (por isso o sol dela é modelado do lado contrário).
 
 ## As imagens de "Como funciona"
 
 Quatro pares de antes e depois (`painel`, `credito`, `noite`, `chuva`), deitados, 3 : 2. O efeito de virar em
-ladrilhos funciona melhor quando o depois tem **o mesmo enquadramento** do antes, e é por isso que as oito saem da
-mesma cena, com a mesma câmera.
+ladrilhos funciona melhor quando o depois tem **o mesmo enquadramento** do antes, e é por isso que cada par tem a
+sua câmera, igual no antes e no depois. Os quatro pares são cenas diferentes entre si (a ilha inteira, a conta de luz
+com as moedas, o close ao anoitecer, o telhado visto de cima), para a imagem não se repetir de um passo para o outro.
+As moedas caindo, o brilho, as estrelas e a chuva não estão na imagem: são a camada `.caso__vivo` de
+`src/sections/consertos.html`, posicionada pelos pontos que o `casa.mjs` imprime ao renderizar.
 
 - **Refazer**: mexa em `render/casa.html` e rode `node fonte/render/casa.mjs` (as oito, 1620 × 1080) e depois
   `npm run imagens` (sai cada uma em 1080 e 720 px). Para conferir rápido antes: `node fonte/render/casa.mjs
